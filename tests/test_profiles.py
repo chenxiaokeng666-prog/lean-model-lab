@@ -73,7 +73,8 @@ class ProfileTests(unittest.TestCase):
             mutated=copy.deepcopy(value);mutated[field]=bad
             with self.subTest(field=field),self.assertRaises(ContractError):validate_allocation(mutated,active=True)
         expired=copy.deepcopy(value);expired['started_ns']=1;expired['deadline_ns']=1+43200*10**9
-        with self.assertRaises(ContractError):validate_allocation(expired,active=True)
+        with patch('lean_model_lab.allocation.time.monotonic_ns',return_value=expired['deadline_ns']):
+            with self.assertRaises(ContractError):validate_allocation(expired,active=True)
         validate_allocation(expired)  # Historical receipt remains statically inspectable.
 
 if __name__=='__main__':unittest.main()
