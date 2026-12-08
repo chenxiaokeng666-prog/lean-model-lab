@@ -148,6 +148,9 @@ def parser() -> argparse.ArgumentParser:
     train.add_argument('--calibration-study',type=Path,action='append',required=True)
     train.add_argument('--protocol',type=Path,required=True)
     train.add_argument('--output',type=Path,required=True)
+    doctor=commands.add_parser('doctor',help='verify Python environment, workspace layout, and optional local backends without loading models')
+    doctor.add_argument('--root',type=Path,default=None,help='workspace root to inspect (defaults to current working directory)')
+    doctor.add_argument('--json',action='store_true',dest='as_json',help='emit machine-readable JSON')
     return p
 
 
@@ -218,6 +221,12 @@ def main(argv: list[str] | None = None) -> int:
                 result=research.compile_control(read_json(args.proposal,max_bytes=256*1024),
                                                 read_json(args.recipe),args.output)
             print(json.dumps(result,ensure_ascii=False))
+        elif args.command=='doctor':
+            from .doctor import format_doctor_report,run_doctor
+            result=run_doctor(args.root)
+            if args.as_json:print(json.dumps(result,ensure_ascii=False))
+            else:print(format_doctor_report(result))
+            return 0 if result['status']=='OK' else 2
         elif args.command=='profiles':
             from .profiles import SMALL_PROFILE,LARGE_PROFILE,get_model_profile
             print(json.dumps({'profiles':[get_model_profile(p['profile_id']) for p in (SMALL_PROFILE,LARGE_PROFILE)],
