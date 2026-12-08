@@ -148,6 +148,13 @@ def parser() -> argparse.ArgumentParser:
     train.add_argument('--calibration-study',type=Path,action='append',required=True)
     train.add_argument('--protocol',type=Path,required=True)
     train.add_argument('--output',type=Path,required=True)
+    train=commands.add_parser('train',help='deterministic pure-Python tiny-LM reference training; no weights downloaded')
+    train_sub=train.add_subparsers(dest='action',required=True)
+    train_sub.add_parser('create-recipe',help='write the default tiny training recipe').add_argument('--output',type=Path,required=True)
+    train_sub.add_parser('validate-recipe',help='validate a training recipe').add_argument('path',type=Path)
+    train_run=train_sub.add_parser('run',help='train a recipe and write its complete step/evaluation ledger')
+    train_run.add_argument('--recipe',type=Path,required=True)
+    train_run.add_argument('--output',type=Path,required=True)
     doctor=commands.add_parser('doctor',help='verify Python environment, workspace layout, and optional local backends without loading models')
     doctor.add_argument('--root',type=Path,default=None,help='workspace root to inspect (defaults to current working directory)')
     doctor.add_argument('--json',action='store_true',dest='as_json',help='emit machine-readable JSON')
@@ -221,6 +228,21 @@ def main(argv: list[str] | None = None) -> int:
                 result=research.compile_control(read_json(args.proposal,max_bytes=256*1024),
                                                 read_json(args.recipe),args.output)
             print(json.dumps(result,ensure_ascii=False))
+        elif args.command=='train':
+            from .training import make_training_recipe,run_training,validate_training_recipe
+            if args.action=='create-recipe':
+                result=make_training_recipe();write_json_new(args.output,result)
+                print(json.dumps({'recipe_digest':digest(result)}))
+            elif args.action=='validate-recipe':
+                result=validate_training_recipe(read_json(args.path))
+                print(json.dumps({'status':'VALID','recipe_digest':digest(result)}))
+            else:
+                if args.output.exists() or args.output.is_symlink():
+                    raise ContractError(f'output already exists: {args.output}')
+                result=run_training(read_json(args.recipe));write_json_new(args.output,result)
+                print(json.dumps({key:result[key] for key in ('status','status_reason','initial_validation_loss',
+                    'final_validation_loss','recipe_digest','curve_digest','weights_digest')},ensure_ascii=False))
+                return 0 if result['status']=='COMPLETED' else 3
         elif args.command=='doctor':
             from .doctor import format_doctor_report,run_doctor
             result=run_doctor(args.root)
