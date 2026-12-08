@@ -51,6 +51,17 @@ class DoctorCliTests(unittest.TestCase):
             self.assertEqual(report['status'], 'FAIL')
             self.assertEqual(report['checks']['workspace']['status'], 'FAIL')
 
+    def test_doctor_rejects_a_different_workload_at_the_frozen_v1_path(self) -> None:
+        from lean_model_lab.workloads import make_workload_v2
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'WORKSPACE.json').write_text((ROOT / 'WORKSPACE.json').read_text())
+            (root / 'workloads').mkdir()
+            (root / 'workloads' / 'synthetic-key-copy-v1.json').write_text(json.dumps(make_workload_v2()))
+            code, stdout, _ = self._run(['doctor', '--root', tmp, '--json'])
+        self.assertEqual(code, 2)
+        self.assertEqual(json.loads(stdout)['checks']['workload']['status'], 'FAIL')
+
     def test_doctor_fails_on_unsupported_python_version(self) -> None:
         from lean_model_lab import doctor
         with patch.object(doctor, '_python_version_tuple', return_value=(3, 11, 9)):

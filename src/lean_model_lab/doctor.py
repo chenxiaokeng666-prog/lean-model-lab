@@ -54,7 +54,12 @@ def _check_workload(root: Path) -> dict[str, Any]:
     if not workload_path.is_file() or workload_path.is_symlink():
         return {'status': 'FAIL', 'path': str(workload_path), 'error': 'frozen synthetic workload missing or symlinked'}
     try:
-        workload = validate_workload(read_json(workload_path))
+        value = read_json(workload_path)
+        # The v1 path holds only the frozen v1 contract; v2/v3 payloads validate
+        # under their own schemas and must not pass as the frozen workload.
+        if type(value) is not dict or value.get('schema_version') != 1:
+            raise ContractError('frozen synthetic workload must be schema_version 1')
+        workload = validate_workload(value)
     except (ContractError, OSError, ValueError) as exc:
         return {'status': 'FAIL', 'path': str(workload_path), 'error': str(exc)}
     return {
