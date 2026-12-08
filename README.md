@@ -56,8 +56,8 @@ For real `llama.cpp` CPU inference runs, recovery, and offline evidence bundle i
 
 Contributions are welcome from independent researchers and ML/systems engineers:
 
-1. **Via GitHub PR (active today):** Pick an open issue labeled `quest` or `good first issue` (see [#4–#13](https://github.com/thepianistdirector/lean-model-lab/issues?q=is%3Aissue+is%3Aopen+label%3Aquest)) or browse the [249 contributor tasks](TASKS.md), read [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md), write a failing test first, and open a focused pull request against `main`.
-2. **Via [Tanduna](https://tanduna.com/projects/lean-model-lab):** Project coordination lives on Tanduna (`https://tanduna.com/projects/lean-model-lab`); native Tanduna quest publication and the in-repo `tanduna/quests.json` mirror are being landed in PR #14 and await MCP access + owner publication authorization ([BLOCKERS.md](BLOCKERS.md)).
+1. **Via GitHub PR (active today):** Pick an open issue labeled `quest` or `good first issue` (see [#4–#16](https://github.com/thepianistdirector/lean-model-lab/issues?q=is%3Aissue+is%3Aopen+label%3Aquest)) or browse the [249 contributor tasks](TASKS.md), read [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md), write a failing test first, and open a focused pull request against `main`.
+2. **Via [Tanduna](https://tanduna.com/projects/lean-model-lab):** Project coordination lives on Tanduna (`https://tanduna.com/projects/lean-model-lab`). The in-repo `tanduna/quests.json` mirror and its validator are staged in PR #14; native publication on `tanduna.com` separately awaits `tanduna.*` MCP access and owner authorization ([BLOCKERS.md](BLOCKERS.md)).
 
 See also [ROADMAP.md](ROADMAP.md), [ARCHITECTURE.md](ARCHITECTURE.md), [EXPERIMENTS.md](EXPERIMENTS.md), [docs/RESEARCH-MISSION.md](docs/RESEARCH-MISSION.md), and [PROGRESS.md](PROGRESS.md).
 

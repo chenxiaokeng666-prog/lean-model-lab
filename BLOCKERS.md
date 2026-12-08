@@ -7,7 +7,7 @@ Task/PR: [Tracking issue #1](https://github.com/thepianistdirector/lean-model-la
 Blocked on: Two separate prerequisites before publishing roadmap and quests natively on `https://tanduna.com/projects/lean-model-lab`:
 1. **Tool access:** `tanduna.*` MCP tools are not yet available in this session.
 2. **Owner authorization:** Explicit approval from Lucas Santana for the exact public Tanduna project/roadmap/quests payload to publish (M5 public publication gate).
-Options: (a) Stage quests in-repo (PR #14) and on GitHub (`quest` issues #4–#13) now, then present the exact payload for owner authorization once `tanduna.*` MCP access is enabled / (b) Manually publish quests on `tanduna.com` directly.   Recommendation: (a) — keeps contributors unblocked via GitHub while preserving the owner publication gate.
+Options: (a) Stage quests in-repo (PR #14) and on GitHub (`quest` issues #4–#16) now, then present the exact payload for owner authorization once `tanduna.*` MCP access is enabled / (b) Manually publish quests on `tanduna.com` directly.   Recommendation: (a) — keeps contributors unblocked via GitHub while preserving the owner publication gate.
 Evidence: `tool_search` on 2026-12-08 returned no `tanduna.*` tools; `plan/tasks.json` and `STATUS.md` record native Tanduna publication as a separate owner-gated step.
 
 ## 2026-12-08 — Public v1.0 release publication and external-reproduction sign-off

@@ -20,7 +20,7 @@ Last updated: 2026-12-08. For detailed historical receipts from the September 20
 
 | Milestone | Quarter | Status | Notes |
 | --- | --- | --- | --- |
-| **M1 — Contributor-Ready Open-Source Foundation** | Q1 (Months 1–3) | In progress | CI + AGPL-3.0 license cleanup merged (PR #2); bold 12-month vision, roadmap, and contributor docs in PR #3; 10 Tanduna quests + validator + GitHub issues `#4`–`#13` in PR #14. |
+| **M1 — Contributor-Ready Open-Source Foundation** | Q1 (Months 1–3) | In progress | CI + AGPL-3.0 license cleanup merged (PR #2); bold 12-month vision, roadmap, and contributor docs in PR #3; 12 Tanduna quests + validator + GitHub issues `#4`–`#16` in PR #14. |
 | **M2 — Zero-Friction External Quickstart & Reproduction** | Q1 (Months 1–3) | Planned | `doctor` preflight CLI, <15s fresh-clone quickstart smoke, `study diff`, bounded resource-monitor overhead, and first external reproduction. |
 | **M3 — Local-First Model-Training Lab (Small to Any-Size Ladder)** | Q2 (Months 4–6) | Planned | Deterministic stdlib reference trainer, PyTorch/MLX single-GPU training adapter, paired architecture/optimizer ablations, and adversarial training falsifiers. |
 | **M4 — Universal Multi-Backend Inference & Serving Foundry** | Q3 (Months 7–9) | Planned | `BackendAdapter` protocol across `llama.cpp`, PyTorch, MLX, and vLLM/SGLang; quantization/speculation/KV-cache studies; sensor-measured energy accounting. |

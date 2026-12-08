@@ -58,7 +58,7 @@ Make a single independent researcher on a laptop or one consumer GPU capable of 
 
   - gh api repos/thepianistdirector/lean-model-lab/license returns AGPL-3.0, and contributor docs accurately distinguish available capabilities from roadmap milestones.
 
-  - 10 well-scoped quests ladder directly to M2-M5 and pass automated schema validation.
+  - 12 well-scoped quests ladder directly to M2-M5 and pass automated schema validation.
 
 ### M2: Zero-Friction External v1.0 Quickstart & Reproduction (PLANNED)
 

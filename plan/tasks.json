@@ -11355,7 +11355,7 @@
         "observableOutcomes": [
           "GitHub Actions CI passes plan self-tests, unit tests, and standalone zipapp verification on pull requests.",
           "gh api repos/thepianistdirector/lean-model-lab/license returns AGPL-3.0, and contributor docs accurately distinguish available capabilities from roadmap milestones.",
-          "10 well-scoped quests ladder directly to M2-M5 and pass automated schema validation."
+          "12 well-scoped quests ladder directly to M2-M5 and pass automated schema validation."
         ]
       },
       {
