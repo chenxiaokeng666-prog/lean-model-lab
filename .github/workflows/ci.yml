@@ -22,6 +22,9 @@ jobs:
       - name: Validate canonical plan and lineage
         run: python3 tools/validate_plan.py --self-test
 
+      - name: Validate Tanduna contributor quests
+        run: python3 tools/validate_quests.py
+
       - name: Run unit test suite
         run: |
           mkdir -p .cache/tmp

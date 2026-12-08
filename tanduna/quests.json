@@ -1,0 +1,308 @@
+{
+  "schema_version": 1,
+  "project": "lean-model-lab",
+  "repo": "https://github.com/thepianistdirector/lean-model-lab",
+  "tanduna_url": "https://tanduna.com/projects/lean-model-lab",
+  "quests": [
+    {
+      "id": "Q-001",
+      "title": "Add `doctor` CLI subcommand for zero-friction environment preflight",
+      "objective": "Give new researchers and contributors a single model-free CLI command (`python3 -m lean_model_lab doctor`) that verifies Python 3.12+, stdlib-only core imports, workspace layout (`WORKSPACE.json`, `workloads/`), available disk/memory visibility, and optional local backends (`llama.cpp`, `torch`) without downloading weights or running inference.",
+      "acceptance_criteria": [
+        "`PYTHONPATH=src python3 -m lean_model_lab doctor` exits 0 on a valid checkout and prints a clear JSON or structured summary with explicit `UNAVAILABLE` / `NOT_INSTALLED` markers for optional components.",
+        "Supports `--json` for machine-readable output and exits non-zero when run outside a valid workspace or on unsupported Python versions.",
+        "Pure Python 3.12+ standard library only; zero network calls or model loading.",
+        "Unit tests cover healthy workspace, missing `WORKSPACE.json`, and `--json` schema."
+      ],
+      "scope_paths": [
+        "src/lean_model_lab/doctor.py",
+        "src/lean_model_lab/cli.py",
+        "tests/test_doctor.py"
+      ],
+      "test_command": "PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_doctor.py -v",
+      "expected_deliverable": "Pull request adding `src/lean_model_lab/doctor.py`, CLI wiring in `cli.py`, and passing unit tests in `tests/test_doctor.py`.",
+      "difficulty": "easy",
+      "milestone": "M2",
+      "labels": [
+        "quest",
+        "good first issue",
+        "enhancement"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/4"
+    },
+    {
+      "id": "Q-002",
+      "title": "Add `--format table` and pretty-printed JSON options to `research catalog` and `research mechanisms`",
+      "objective": "Make inspecting the source-backed technique catalog and registered inference mechanisms easy to scan in a terminal (`--format table`) while keeping the default compact JSON output backwards-compatible and adding optional `--pretty` formatted JSON.",
+      "acceptance_criteria": [
+        "`research catalog --format table` renders a compact aligned table of technique id, domain, family, and local support status (supporting `--domain` and `--available-only` filters).",
+        "`research mechanisms --format table` renders a compact summary displaying registered mechanism IDs, workload families, and context record counts separately (matching its existing output structure).",
+        "Default output remains valid JSON for existing callers, and `--pretty` emits deterministic indented sorted-key JSON.",
+        "All existing tests in `tests/test_research.py` and `tests/test_cli.py` continue to pass unchanged, plus new unit tests covering `--format table`, default JSON, and `--pretty` for both subcommands (including filtered `--domain` and `--available-only` queries on `research catalog`)."
+      ],
+      "scope_paths": [
+        "src/lean_model_lab/cli.py",
+        "src/lean_model_lab/research.py",
+        "tests/test_cli.py",
+        "tests/test_research.py"
+      ],
+      "test_command": "PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_cli.py tests/test_research.py -v",
+      "expected_deliverable": "Pull request updating CLI formatting for `research catalog` and `research mechanisms` with unit tests.",
+      "difficulty": "easy",
+      "milestone": "M2",
+      "labels": [
+        "quest",
+        "good first issue",
+        "enhancement"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/5"
+    },
+    {
+      "id": "Q-003",
+      "title": "Add end-to-end model-free quickstart smoke script (`tools/quickstart_smoke.py`) and CI check",
+      "objective": "Prove automatically on every PR that a fresh clone can execute the full model-free researcher workflow (`research catalog` -> `research propose` -> `research validate` -> `research freeze` -> `research verify` -> `trace validate` -> synthetic `evaluate`) in a temporary directory in under 15 seconds.",
+      "acceptance_criteria": [
+        "`python3 tools/quickstart_smoke.py` runs end-to-end inside a temporary `.cache/` directory, cleans up after itself, and prints a concise JSON pass summary.",
+        "Exits non-zero if any CLI step fails or produces malformed artifacts.",
+        "Wired into `.github/workflows/ci.yml` and covered by a unit test verifying failure detection.",
+        "Never downloads weights, accesses the network, or claims synthetic smoke outputs are measured LLM findings."
+      ],
+      "scope_paths": [
+        "tools/quickstart_smoke.py",
+        "tests/test_quickstart_smoke.py",
+        ".github/workflows/ci.yml"
+      ],
+      "test_command": "python3 tools/quickstart_smoke.py && PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_quickstart_smoke.py -v",
+      "expected_deliverable": "Pull request adding `tools/quickstart_smoke.py`, unit tests, and CI integration.",
+      "difficulty": "easy",
+      "milestone": "M2",
+      "labels": [
+        "quest",
+        "good first issue",
+        "enhancement"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/6"
+    },
+    {
+      "id": "Q-004",
+      "title": "Add `study-diff` CLI subcommand to compare two exported study summaries side-by-side",
+      "objective": "Let researchers compare two exported study reports (baseline vs candidate or reproduction vs original) from the command line, surfacing accuracy, token parity, latency percentiles, service throughput, full-wall efficiency, and explicit `UNAVAILABLE` telemetry deltas.",
+      "acceptance_criteria": [
+        "`PYTHONPATH=src python3 -m lean_model_lab study-diff --left <a.json> --right <b.json>` prints a structured comparison table and supports `--json`.",
+        "Never suppresses adverse quality failures, parity mismatches, or `UNAVAILABLE` fields; refuses incompatible schema inputs cleanly with a `ContractError`.",
+        "Unit tests cover matching studies, quality regressions, missing/unavailable metrics, and invalid JSON inputs."
+      ],
+      "scope_paths": [
+        "src/lean_model_lab/study_diff.py",
+        "src/lean_model_lab/cli.py",
+        "tests/test_study_diff.py"
+      ],
+      "test_command": "PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_study_diff.py -v",
+      "expected_deliverable": "Pull request adding `study_diff.py`, CLI wiring, and unit tests.",
+      "difficulty": "easy",
+      "milestone": "M2",
+      "labels": [
+        "quest",
+        "good first issue",
+        "enhancement"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/7"
+    },
+    {
+      "id": "Q-005",
+      "title": "Measure and bound workspace resource-monitor traversal overhead (`resources.py`)",
+      "objective": "Address the timing confound noted in `docs/research/reproduction-review/report.md` and `CONTRIBUTING.md` by building a controlled microbenchmark for workspace disk/RSS monitoring in `src/lean_model_lab/resources.py` and implementing a safe bounded-overhead improvement that preserves all disk, memory, deadline, and symlink-escape protections.",
+      "acceptance_criteria": [
+        "Includes a reproducible synthetic directory-tree microbenchmark script measuring scan overhead before and after.",
+        "Preserves exact workspace disk ceiling enforcement, symlink refusal, and allocation deadline checks with zero weakened guards.",
+        "All existing process-guard, resource, and adoption tests continue to pass, plus new regression tests covering incremental/cached accounting edge cases."
+      ],
+      "scope_paths": [
+        "src/lean_model_lab/resources.py",
+        "tests/test_resources.py",
+        "tests/test_adopt_profile.py"
+      ],
+      "test_command": "PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_resources.py tests/test_adopt_profile.py -v",
+      "expected_deliverable": "Pull request with controlled benchmark evidence, safe optimization in `resources.py`, and regression tests.",
+      "difficulty": "medium",
+      "milestone": "M2",
+      "labels": [
+        "quest",
+        "enhancement"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/8"
+    },
+    {
+      "id": "Q-006",
+      "title": "Implement deterministic stdlib-only tiny-LM training contract and reference trainer (`training.py`)",
+      "objective": "Establish the first executable foundation of the local-first model-training lab: a seeded, pure-Python tiny character-level neural language model trainer with an immutable training contract, fixed train/validation split, SGD and AdamW optimizers, exact step/token/wall-time accounting, and explicit nonconvergence reporting.",
+      "acceptance_criteria": [
+        "Defines an immutable versioned training recipe schema (`validate_training_recipe`) rejecting invalid budgets, missing seeds, or train/eval split overlap.",
+        "Runs deterministically on CPU in pure Python 3.12+ stdlib in under 5 seconds for the default tiny fixture, producing identical weights/loss curves across repeated runs with the same seed.",
+        "Records every step's train loss, periodic held-out validation loss, wall time, and terminal status (`COMPLETED`, `NONCONVERGENT`, `BUDGET_EXHAUSTED`, `FAILED`) without hiding failed or NaN/Inf steps.",
+        "Exposed via CLI (`python3 -m lean_model_lab train ...`) and covered by thorough unit tests."
+      ],
+      "scope_paths": [
+        "src/lean_model_lab/training.py",
+        "src/lean_model_lab/cli.py",
+        "tests/test_training.py"
+      ],
+      "test_command": "PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_training.py -v",
+      "expected_deliverable": "Pull request adding `src/lean_model_lab/training.py`, CLI integration, and unit tests.",
+      "difficulty": "medium",
+      "milestone": "M3",
+      "labels": [
+        "quest",
+        "enhancement"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/9"
+    },
+    {
+      "id": "Q-007",
+      "title": "Add paired architecture and optimizer ablation harness for small-model training",
+      "objective": "Allow researchers to compare two training mechanisms (e.g., SGD vs AdamW, LayerNorm vs RMSNorm, cosine vs constant LR schedule) under identical token, step, and wall-time budgets across multiple seeds, reporting paired held-out loss deltas and time-to-quality.",
+      "acceptance_criteria": [
+        "Executes baseline and candidate training configurations across a predeclared list of seeds on identical deterministic data splits.",
+        "Reports paired per-seed held-out loss, time-to-target-loss (or `NOT_REACHED`), total wall time, and bootstrap/sign summary without hiding regressions or nonconvergent seeds.",
+        "Immutable JSON output artifact with config digests and complete lineage.",
+        "Unit tests prove paired seed alignment, regression visibility, and budget parity enforcement."
+      ],
+      "scope_paths": [
+        "src/lean_model_lab/training_ablation.py",
+        "src/lean_model_lab/training.py",
+        "src/lean_model_lab/cli.py",
+        "tests/test_training_ablation.py"
+      ],
+      "test_command": "PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_training_ablation.py -v",
+      "expected_deliverable": "Pull request implementing paired training ablations with CLI support and unit tests.",
+      "difficulty": "medium",
+      "milestone": "M3",
+      "labels": [
+        "quest",
+        "enhancement"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/10"
+    },
+    {
+      "id": "Q-008",
+      "title": "Add adversarial anti-gaming evaluator falsifiers for training runs",
+      "objective": "Extend Lean Model Lab's strict anti-gaming evaluator discipline from inference to training by adding an independent training-run evaluator and defect fixtures that reject common training-benchmark flaws.",
+      "acceptance_criteria": [
+        "Independent evaluator checks training run logs and rejects: train/validation data leakage, skipped/dropped steps, omitted evaluation wall time, mismatched token budgets between arms, and silent NaN/Inf recovery.",
+        "Includes versioned defect fixtures in `tests/test_training_falsifiers.py` asserting each defect family fails with a specific `ContractError`.",
+        "Zero-test success or relaxed thresholds cannot pass validation."
+      ],
+      "scope_paths": [
+        "src/lean_model_lab/training_evidence.py",
+        "tests/test_training_falsifiers.py"
+      ],
+      "test_command": "PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_training_falsifiers.py -v",
+      "expected_deliverable": "Pull request adding `training_evidence.py` and adversarial defect fixture tests.",
+      "difficulty": "medium",
+      "milestone": "M3",
+      "labels": [
+        "quest",
+        "enhancement"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/11"
+    },
+    {
+      "id": "Q-009",
+      "title": "Define pluggable `BackendAdapter` protocol and deterministic mock/echo backend",
+      "objective": "Decouple inference execution from hardcoded `llama_adapter.py` calls by introducing a clean `BackendAdapter` interface plus a deterministic in-process mock/echo backend for contract testing and future backend onboarding (PyTorch, MLX, vLLM).",
+      "acceptance_criteria": [
+        "Defines a documented `BackendAdapter` protocol in `src/lean_model_lab/backend.py` covering startup, health probe, single-request streaming/completion, shutdown, and capability reporting.",
+        "Adapts `llama_adapter.py` to satisfy the protocol with zero behavior regressions on existing tests.",
+        "Provides a clearly labeled `TEST_ONLY_MOCK` adapter that cannot emit measured-study claims, verified by unit tests."
+      ],
+      "scope_paths": [
+        "src/lean_model_lab/backend.py",
+        "src/lean_model_lab/llama_adapter.py",
+        "tests/test_backend_protocol.py"
+      ],
+      "test_command": "PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_backend_protocol.py tests/test_adapter.py -v",
+      "expected_deliverable": "Pull request introducing `BackendAdapter`, adapting `llama_adapter.py`, and adding protocol tests.",
+      "difficulty": "medium",
+      "milestone": "M4",
+      "labels": [
+        "quest",
+        "enhancement"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/12"
+    },
+    {
+      "id": "Q-010",
+      "title": "Add optional local PyTorch CPU/single-GPU adapter under `BackendAdapter`",
+      "objective": "Unlock real small-model inference and training experiments beyond `llama.cpp` on modest hardware (CPU or a single local GPU) via an optional PyTorch adapter that keeps the core package 100% standard-library-only when `torch` is not installed.",
+      "acceptance_criteria": [
+        "Implements `src/lean_model_lab/torch_adapter.py` conforming to `BackendAdapter`, cleanly reporting `NOT_INSTALLED` when `torch` is absent without breaking any core import or test.",
+        "Supports deterministic seeded CPU (and optional single-GPU `cuda`/`mps` when explicitly requested) execution with full wall-time and peak-memory accounting.",
+        "Zero automatic network downloads; refuses unpinned or remote model paths.",
+        "Unit tests verify clean behavior both with mocked `torch` and when `torch` is absent."
+      ],
+      "scope_paths": [
+        "src/lean_model_lab/torch_adapter.py",
+        "src/lean_model_lab/research.py",
+        "tests/test_torch_adapter.py"
+      ],
+      "test_command": "PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_torch_adapter.py -v",
+      "expected_deliverable": "Pull request adding the optional gated PyTorch adapter and tests.",
+      "difficulty": "hard",
+      "milestone": "M4",
+      "labels": [
+        "quest",
+        "enhancement"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/13"
+    },
+    {
+      "id": "Q-011",
+      "title": "Add RAPL/NVML sensor-bounded energy telemetry adapter with explicit UNAVAILABLE fallback",
+      "objective": "Enable measured-energy reporting inside a known hardware boundary for local CPU (Linux RAPL) and single-GPU (NVML) studies, while strictly refusing TDP-based estimates and emitting explicit UNAVAILABLE markers whenever hardware counters are absent or unreadable.",
+      "acceptance_criteria": [
+        "Implements `src/lean_model_lab/energy.py` with explicit boundary metadata, raw counter deltas, sensor provenance, and uncertainty notes.",
+        "Returns explicit `status: \"UNAVAILABLE\"` (never zero or TDP-derived estimates) when RAPL/NVML sensors are absent or permission-denied.",
+        "Pure stdlib core (reads `/sys/class/powercap/intel-rapl` when present; optional NVML probe cleanly gated).",
+        "Unit tests cover synthetic RAPL counter fixtures, wraparound/negative-delta rejection, and UNAVAILABLE fallback."
+      ],
+      "scope_paths": [
+        "src/lean_model_lab/energy.py",
+        "tests/test_energy.py"
+      ],
+      "test_command": "PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_energy.py -v",
+      "expected_deliverable": "Pull request adding `src/lean_model_lab/energy.py` and unit tests in `tests/test_energy.py`.",
+      "difficulty": "medium",
+      "milestone": "M4",
+      "labels": [
+        "quest",
+        "enhancement"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/15"
+    },
+    {
+      "id": "Q-012",
+      "title": "Expand source-backed technique catalog & composition hazard rules for training architectures and optimizers",
+      "objective": "Advance the research catalog toward 50+ source-backed training and inference families by adding modern parameter-efficient architectures, state-space/linear-attention mechanisms, and second-order or low-memory optimizers (e.g. Muon, Sophia, GaLore, Mamba/SSM, MLA) with explicit prior-art HTTPS citations, capability requirements, and composition hazard rules.",
+      "acceptance_criteria": [
+        "Adds at least 8 new source-backed training/architecture technique entries and matching unauthenticated HTTPS source records to `src/lean_model_lab/research_catalog.py`.",
+        "Updates `coverage.training_families` / `coverage.inference_families` accurately and keeps `exhaustive: False` and `independent_replication: False`.",
+        "Adds concrete composition interaction risks without falsely claiming local backend execution support (`NOT_IMPLEMENTED` where unbuilt).",
+        "All catalog validation and projection tests in `tests/test_research.py` pass."
+      ],
+      "scope_paths": [
+        "src/lean_model_lab/research_catalog.py",
+        "tests/test_research.py"
+      ],
+      "test_command": "PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_research.py -v",
+      "expected_deliverable": "Pull request expanding `research_catalog.py` with verified sources, hazard rules, and passing tests.",
+      "difficulty": "medium",
+      "milestone": "M5",
+      "labels": [
+        "quest",
+        "enhancement"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/16"
+    }
+  ],
+  "vision_summary": "Make a single independent researcher on a laptop or one consumer GPU capable of discovering, proving, or refuting a 10x frontier leap in LLM training or inference—and shipping an auditable discovery bundle any skeptic can reproduce in one command."
+}
