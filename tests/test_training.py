@@ -44,6 +44,7 @@ class RecipeContractTests(unittest.TestCase):
             'zero wall budget': lambda r: r['budget'].__setitem__('max_wall_seconds', 0),
             'zero eval interval': lambda r: r['budget'].__setitem__('eval_interval', 0),
             'unknown optimizer': lambda r: r.__setitem__('optimizer', {'name': 'lion', 'learning_rate': 0.1}),
+            'unhashable optimizer name': lambda r: r['optimizer'].__setitem__('name', []),
             'sgd with adam fields': lambda r: r.__setitem__('optimizer', {**r['optimizer'], 'name': 'sgd'}),
             'non-positive learning rate': lambda r: r['optimizer'].__setitem__('learning_rate', 0.0),
             'non-finite learning rate': lambda r: r['optimizer'].__setitem__('learning_rate', float('inf')),
@@ -71,6 +72,15 @@ class RecipeContractTests(unittest.TestCase):
         data['validation'] = {'start': len(train), 'end': len(corpus)}
         with self.assertRaisesRegex(ContractError, 'validation text'):
             training.validate_training_recipe(value)
+
+    def test_validation_rejects_held_out_windows_all_seen_in_training(self) -> None:
+        value = training.make_training_recipe()
+        value['data'] = {'corpus': 'abcdexbcdef' + 'abcdef', 'train': {'start': 0, 'end': 11},
+                         'validation': {'start': 11, 'end': 17}}
+        with self.assertRaisesRegex(ContractError, 'validation text'):
+            training.validate_training_recipe(value)
+        value['data']['corpus'] = 'abcdexbcdef' + 'abcdfe'
+        training.validate_training_recipe(value)
 
     def test_validation_rejects_characters_unseen_in_training(self) -> None:
         value = training.make_training_recipe()

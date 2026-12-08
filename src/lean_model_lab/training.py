@@ -114,14 +114,18 @@ def validate_training_recipe(value: Any) -> dict:
             raise ContractError(f'{label} is shorter than one context window plus a target')
     train_text = corpus[train_start:train_end]
     validation_text = corpus[val_start:val_end]
-    if validation_text in train_text:
-        raise ContractError('validation text appears verbatim inside the train segment')
+    window = model['context'] + 1
+    train_windows = {train_text[i:i + window] for i in range(len(train_text) - window + 1)}
+    if all(validation_text[i:i + window] in train_windows for i in range(len(validation_text) - window + 1)):
+        raise ContractError('validation text leaks training data: every held-out context-plus-target '
+                            'window also occurs in the train segment')
     unseen = sorted(set(validation_text) - set(train_text))
     if unseen:
         raise ContractError(f'validation characters unseen in training: {unseen!r}')
 
     optimizer = value['optimizer']
-    if not isinstance(optimizer, dict) or optimizer.get('name') not in _OPTIMIZER_KEYS:
+    if not isinstance(optimizer, dict) or type(optimizer.get('name')) is not str \
+            or optimizer['name'] not in _OPTIMIZER_KEYS:
         raise ContractError(f'optimizer.name must be one of {sorted(_OPTIMIZER_KEYS)}')
     keys(optimizer, _OPTIMIZER_KEYS[optimizer['name']], 'optimizer')
     _number(optimizer['learning_rate'], 0, 10, 'optimizer.learning_rate', open_minimum=True)
@@ -315,8 +319,8 @@ def run_training(recipe: dict) -> dict:
             status = 'BUDGET_EXHAUSTED'
             reason = f"wall budget of {budget['max_wall_seconds']} s reached after {completed} steps"
             break
-        batch = [train_examples[rng.randrange(len(train_examples))] for _ in range(budget['batch_size'])]
         begin = _now_ns()
+        batch = [train_examples[rng.randrange(len(train_examples))] for _ in range(budget['batch_size'])]
         loss = _train_step(params, grads, batch, shape)
         finite = _finite(loss)
         if finite:
@@ -342,15 +346,20 @@ def run_training(recipe: dict) -> dict:
                 status, reason = 'NONCONVERGENT', 'all steps ran without held-out improvement'
 
     weights_finite = all(math.isfinite(w) for name in PARAMETERS for w in params[name])
+    curve_digest = digest({'steps': [[s['step'], s['train_loss']] for s in steps],
+                           'evaluations': [[e['step'], e['validation_loss']] for e in evaluations]})
+    weights_digest = digest({name: params[name] for name in PARAMETERS}) if weights_finite else None
+    recipe_digest = digest(recipe)
     train_ns = sum(s['train_ns'] for s in steps)
     eval_ns = sum(e['eval_ns'] for e in evaluations)
+    total_ns = _now_ns() - started
     return {
         'schema_version': 1,
         'kind': RUN_KIND,
         'version': __version__,
         'scope': SCOPE,
         'recipe': recipe,
-        'recipe_digest': digest(recipe),
+        'recipe_digest': recipe_digest,
         'status': status,
         'status_reason': reason,
         'model': {'family': model['family'], 'vocabulary': ''.join(vocabulary),
@@ -368,9 +377,8 @@ def run_training(recipe: dict) -> dict:
             'setup_ns': setup_ns,
             'train_ns': train_ns,
             'eval_ns': eval_ns,
-            'total_ns': _now_ns() - started,
+            'total_ns': total_ns,
         },
-        'curve_digest': digest({'steps': [[s['step'], s['train_loss']] for s in steps],
-                                'evaluations': [[e['step'], e['validation_loss']] for e in evaluations]}),
-        'weights_digest': digest({name: params[name] for name in PARAMETERS}) if weights_finite else None,
+        'curve_digest': curve_digest,
+        'weights_digest': weights_digest,
     }
