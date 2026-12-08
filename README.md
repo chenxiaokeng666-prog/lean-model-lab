@@ -1,16 +1,19 @@
 # Lean Model Lab
 
-**Lean Model Lab** is an open, reproducible research platform and local-first model-training lab for discovering, testing, and refuting mechanisms that improve LLM efficiency and quality. It pairs a source-backed catalog of inference and training techniques with immutable experiment recipes, adversarial anti-gaming evaluators, crash-safe journaling, and complete resource accounting—built in pure Python 3.12+ standard library so independent researchers and ML/systems engineers can reproduce findings on modest hardware (CPU or a single GPU).
+**Lean Model Lab** aims to make a single independent researcher on a laptop or one consumer GPU capable of discovering, proving, or refuting a 10× frontier leap in LLM training or inference—and shipping an auditable discovery bundle any skeptic can reproduce in one command. Instead of leaving architecture, optimizer, and serving breakthroughs locked inside $10M+ frontier clusters or buried under irreproducible benchmark hype, Lean Model Lab combines a source-backed technique catalog, immutable experiment recipes, adversarial anti-gaming evaluators, crash-safe journaling, and complete resource accounting in pure Python 3.12+ standard library.
 
-## Status
+## Status: What Runs Today vs. 12-Month Direction
 
-- **Current candidate:** Application `1.0.0` (local review tag `v1.0.0-rc.1`; public v1.0 release pending external reproduction and owner approval).
-- **What works today (locally verified):**
-  - Model-free workflow: technique catalog, research proposal validation/freezing/verification, composition gap analysis, recipe creation, strict independent evaluation, and offline HTML workbench.
-  - Real CPU inference workflow: pinned `llama.cpp` profiles (`Qwen2.5-0.5B` and `Qwen2.5-14B-Instruct`), durable crash/recovery journaling, full-wall cost accounting, and redacted evidence exports.
-  - Three completed bounded local research studies (quality-constrained prefix-cache serving, negative candidate dependency-slicing & empirical routing controller, and systems prefix-reuse vs omission) plus separate three-cell reproduction receipts — see [Findings Overview](docs/release/FINDINGS-OVERVIEW.md), [PROGRESS.md](PROGRESS.md), and [STATUS.md](STATUS.md).
-- **What is next:** Frictionless external v1.0 quickstart & `doctor` preflight (M2), local-first small-model training runtime & architecture/optimizer ablation harness (M3), and pluggable multi-backend adapters (M4) — see [ROADMAP.md](ROADMAP.md).
-- **Explicitly out of scope right now:** Paid cloud/GPU spend, distributed clusters or training large LLMs, and multi-user SaaS dashboards.
+- **Available today (`1.0.0` local candidate `v1.0.0-rc.1`; no public release yet):**
+  - **Model-free research control plane:** Source-backed catalog of inference and training techniques, research proposal validation/freezing/verification, composition interaction analysis, immutable recipes (`v1`–`v3`), strict independent anti-gaming evaluation, and an offline accessible HTML workbench.
+  - **Real CPU inference & serving workflow:** Pinned `llama.cpp` profiles (`Qwen2.5-0.5B` and `Qwen2.5-14B-Instruct`), durable crash/recovery journaling, full-wall cost accounting, and redacted evidence exports.
+  - **Three completed bounded local research studies** (quality-constrained prefix-cache serving, negative candidate dependency-slicing & empirical routing controller, and systems prefix-reuse vs omission) plus separate three-cell reproduction receipts — see [Findings Overview](docs/release/FINDINGS-OVERVIEW.md), [PROGRESS.md](PROGRESS.md), and [STATUS.md](STATUS.md).
+- **In progress over the next 12 months (not yet implemented today — see [ROADMAP.md](ROADMAP.md)):**
+  - **Q1 (M1–M2):** Contributor-ready open-source foundation, `lean-model-lab doctor` + <15s fresh-clone quickstart smoke, `study diff`, bounded resource-monitor overhead, and first external human reproductions.
+  - **Q2 (M3):** **Local-first model-training lab** — seeded pure-Python reference trainer scaling to PyTorch/MLX single-GPU models (1M–150M+ params), paired architecture & optimizer ablation harness (attention/state-space variants, norms, optimizers, schedules), and adversarial training evaluator falsifiers.
+  - **Q3 (M4):** **Universal multi-backend inference & serving foundry** — pluggable `BackendAdapter` across `llama.cpp`, PyTorch, MLX, and vLLM/SGLang with quantization, speculation, KV-cache, and sensor-measured energy accounting.
+  - **Q4 (M5):** **Autonomous hypothesis-to-refutation research loop & community frontier breakthroughs** — 50+ cataloged methods, 10+ independently reproduced external studies, and at least one independently confirmed mechanism beating the strongest baseline combination by ≥2× efficiency at matched quality or statistically significant held-out quality gain at fixed compute.
+- **Explicitly out of scope at this stage:** Paid cloud/GPU spend, distributed multi-node clusters or training frontier-scale LLMs right now, and multi-user SaaS dashboards (100% local-first and offline-reproducible).
 
 ## Quick Start
 
@@ -51,14 +54,14 @@ For real `llama.cpp` CPU inference runs, recovery, and offline evidence bundle i
 
 ## How to Contribute
 
-Contributions are welcome from both independent researchers and software/ML engineers:
+Contributions are welcome from independent researchers and ML/systems engineers:
 
-1. **Via [Tanduna](https://tanduna.com/projects/lean-model-lab):** Browse active quests, coordinate on roadmap milestones, and submit work through the Tanduna project page (`https://tanduna.com/projects/lean-model-lab`).
-2. **Via GitHub PR:** Pick an issue labeled `quest` or `good first issue`, read [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md), write a failing test first, and open a focused pull request against `main`.
+1. **Via GitHub PR (active today):** Pick an open issue labeled `quest` or `good first issue` (see [#4–#13](https://github.com/thepianistdirector/lean-model-lab/issues?q=is%3Aissue+is%3Aopen+label%3Aquest)) or browse the [249 contributor tasks](TASKS.md), read [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md), write a failing test first, and open a focused pull request against `main`.
+2. **Via [Tanduna](https://tanduna.com/projects/lean-model-lab):** Project coordination lives on Tanduna (`https://tanduna.com/projects/lean-model-lab`); native Tanduna quest publication and the in-repo `tanduna/quests.json` mirror are being landed in PR #14 and await MCP access + owner publication authorization ([BLOCKERS.md](BLOCKERS.md)).
 
-See also [ROADMAP.md](ROADMAP.md), the [249 contributor tasks](TASKS.md), [ARCHITECTURE.md](ARCHITECTURE.md), [EXPERIMENTS.md](EXPERIMENTS.md), [docs/RESEARCH-MISSION.md](docs/RESEARCH-MISSION.md), and [BLOCKERS.md](BLOCKERS.md).
+See also [ROADMAP.md](ROADMAP.md), [ARCHITECTURE.md](ARCHITECTURE.md), [EXPERIMENTS.md](EXPERIMENTS.md), [docs/RESEARCH-MISSION.md](docs/RESEARCH-MISSION.md), and [PROGRESS.md](PROGRESS.md).
 
 ## Scientific Boundaries & License
 
-- **No gaming:** No efficiency claims from dropped requests, shortened outputs, changed tokenizers, relaxed quality gates, or hidden startup/evaluation/retry costs. Missing telemetry stays `UNAVAILABLE`, and negative/inconclusive findings remain permanently visible.
+- **No gaming:** No efficiency or quality claims from dropped requests, shortened outputs, changed tokenizers, data leakage, relaxed quality gates, or hidden compilation/startup/evaluation/retry costs. Missing telemetry stays `UNAVAILABLE`, and negative/inconclusive findings remain permanently visible.
 - **License:** Original source, documentation, and synthetic fixtures are licensed under **AGPL-3.0-only** — see [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). No third-party model weights or backend binaries are redistributed in this repository.

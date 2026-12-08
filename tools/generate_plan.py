@@ -34,17 +34,29 @@ def render(plan: dict) -> dict[str, str]:
     road = ['# Lean Model Lab outcome roadmap\n',intro]
     direction = plan.get('direction')
     if isinstance(direction, dict):
-        road.append('## 12-Month North Star\n')
+        road.append('## 12-Month Vision: What Changes for Users\n')
+        road.append(direction['whatChangesForUsers'] + '\n\n')
+        road.append('### North Star Target (Month 12)\n')
         road.append(direction['northStar'] + '\n\n')
         road.append(f"- **Primary users & contributors:** {direction['firstUsers']}\n")
         road.append(f"- **Public v1.0 proof bar:** {direction['v1Proof']}\n")
         road.append(f"- **Out of scope (current stage):** {direction['outOfScope']}\n")
+        if direction.get('whatMustBeTrue'):
+            road.append('\n### What Must Be True to Hit This\n')
+            for cond in direction['whatMustBeTrue']:
+                road.append(f"- {cond}\n")
         if direction.get('ownerRefs'):
-            road.append(f"- **Owner direction references:** `{', '.join(direction['ownerRefs'])}`\n")
-        road.append('\n## Milestones\n')
+            road.append(f"\n- **Owner direction references:** `{', '.join(direction['ownerRefs'])}`\n")
+        road.append('\n## 12-Month Quarterly Roadmap & Milestones\n')
         for m in direction.get('milestones', []):
             road.append(f"### {m['id']}: {m['title']} ({m['status']})\n")
-            road.append(f"- **Horizon:** {m['horizon']}\n")
+            road.append(f"- **Quarter / Horizon:** {m['horizon']}\n")
+            if m.get('userCanDo'):
+                road.append(f"- **What a user can do at this stage:** {m['userCanDo']}\n")
+            if m.get('whatShips'):
+                road.append('- **What ships:**\n')
+                for item in m['whatShips']:
+                    road.append(f"  - {item}\n")
             road.append('- **Observable outcomes:**\n')
             for outcome in m['observableOutcomes']:
                 road.append(f"  - {outcome}\n")

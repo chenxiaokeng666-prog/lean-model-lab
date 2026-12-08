@@ -5,22 +5,23 @@ Last updated: 2026-12-08. For detailed historical receipts from the September 20
 ## Current State
 
 - **Release candidate:** Local `1.0.0` (`v1.0.0-rc.1` tag on `main`); no public v1.0 release yet.
-- **Core platform (implemented & locally verified):**
+- **Available today (implemented & locally verified):**
   - Python 3.12+ standard-library CLI (`src/lean_model_lab/`) with immutable traces, configs, recipes (`v1`–`v3`), crash/recovery journaling, process/resource guards, independent evaluator, and offline HTML workbench.
   - Source-backed research technique catalog, proposal validation/freezing/composition, and registered intervention compilation (`llama.cpp` CPU adapter + structured context-slice mechanism + empirical acceptance controller).
   - Three completed bounded local research studies (quality-constrained prefix-cache serving, negative candidate context-slicing/controller study, and systems prefix-reuse vs omission study) with portable analyses and separate three-cell reproduction receipts (`docs/release/FINDINGS-OVERVIEW.md`).
-  - Baseline verification on Linux (`t3-lab`, 2026-12-08): `validate_plan.py --self-test` passes (33 negative controls); `unittest` passes all tests.
-- **Not yet implemented:**
-  - Local-first small-model training runtime and optimizer/architecture ablation harness (M3 in `ROADMAP.md`).
-  - Pluggable multi-backend inference adapter interface (`BackendAdapter`) and optional PyTorch/MLX/vLLM adapters (M4 in `ROADMAP.md`).
+  - GitHub Actions CI (`verify` on `ubuntu-latest`, PR #2 merged at `96344fb`) passing plan self-tests (33 negative controls), 316+ unit tests, and standalone zipapp verification; `LICENSE` detected as `AGPL-3.0`.
+- **Not yet implemented (tracked in Q1–Q4 roadmap in [ROADMAP.md](ROADMAP.md)):**
+  - Frictionless external quickstart tools (`doctor` CLI, end-to-end model-free smoke test, `study diff`, bounded resource-monitor overhead).
+  - Local-first model-training lab (deterministic stdlib reference trainer, single-GPU PyTorch/MLX scaling ladder, paired architecture/optimizer ablation harness, anti-gaming training evaluator falsifiers).
+  - Pluggable multi-backend inference/serving adapter layer (`BackendAdapter` across `llama.cpp`, PyTorch, MLX, vLLM/SGLang) and sensor-measured energy accounting.
   - Public v1.0 external reproduction and native Tanduna publication (tracked in [BLOCKERS.md](BLOCKERS.md)).
 
-## Active Milestone Tracker
+## 12-Month Milestone Tracker
 
-| Milestone | Status | Notes |
-| --- | --- | --- |
-| **M1 — Contributor-Ready Open-Source Foundation** | In progress | CI workflow, `.github/review-models.json`, AGPL-3.0 license header cleanup (T1); updated `ROADMAP.md`, `AGENTS.md`, `README.md`, `CONTRIBUTING.md`, `PROGRESS.md`, `BLOCKERS.md` (T2); Tanduna quests catalog & GitHub issues (T3). |
-| **M2 — Frictionless External v1.0 Quickstart & Reproduction** | Planned | `doctor` preflight CLI, model-free end-to-end smoke test, `study diff` CLI, and resource-monitor overhead measurement. |
-| **M3 — Local-First Small-Model Training Lab** | Planned | Deterministic stdlib-only toy-LM trainer contract, paired architecture/optimizer ablation harness, and anti-gaming training evaluator falsifiers. |
-| **M4 — Multi-Backend Adapter Layer (CPU & Single GPU)** | Planned | `BackendAdapter` protocol decoupling `runner` from `llama_adapter`, mock/echo test backend, and optional local PyTorch backend. |
-| **M5 — Public v1.0 Release & Independent Reproductions** | Blocked on M1–M2 + owner approval | Requires external-person reproduction receipt and owner release authorization (`BLOCKERS.md`). |
+| Milestone | Quarter | Status | Notes |
+| --- | --- | --- | --- |
+| **M1 — Contributor-Ready Open-Source Foundation** | Q1 (Months 1–3) | In progress | CI + AGPL-3.0 license cleanup merged (PR #2); bold 12-month vision, roadmap, and contributor docs in PR #3; 10 Tanduna quests + validator + GitHub issues `#4`–`#13` in PR #14. |
+| **M2 — Zero-Friction External Quickstart & Reproduction** | Q1 (Months 1–3) | Planned | `doctor` preflight CLI, <15s fresh-clone quickstart smoke, `study diff`, bounded resource-monitor overhead, and first external reproduction. |
+| **M3 — Local-First Model-Training Lab (Small to Any-Size Ladder)** | Q2 (Months 4–6) | Planned | Deterministic stdlib reference trainer, PyTorch/MLX single-GPU training adapter, paired architecture/optimizer ablations, and adversarial training falsifiers. |
+| **M4 — Universal Multi-Backend Inference & Serving Foundry** | Q3 (Months 7–9) | Planned | `BackendAdapter` protocol across `llama.cpp`, PyTorch, MLX, and vLLM/SGLang; quantization/speculation/KV-cache studies; sensor-measured energy accounting. |
+| **M5 — Autonomous Research Loop & Community Frontier Discoveries** | Q4 (Months 10–12) | Blocked on M1–M4 + owner approval | 50+ cataloged techniques, automated falsifier/ablation synthesis, 10+ independent external reproductions, ≥1 independently confirmed frontier-moving discovery, and owner-authorized public release. |

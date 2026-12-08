@@ -2,11 +2,13 @@
 
 Items requiring an explicit decision or action from the project owner (Lucas Santana). Newest first.
 
-## 2026-12-08 — Native Tanduna publication (`tanduna.com`) awaiting live MCP access
+## 2026-12-08 — Native Tanduna publication (`tanduna.com`) requires tool access and owner authorization
 Task/PR: [Tracking issue #1](https://github.com/thepianistdirector/lean-model-lab/issues/1)   Branch: `main`
-Blocked on: `tanduna.*` MCP tools are not yet enabled in this session to publish the project roadmap and quests directly to `https://tanduna.com/projects/lean-model-lab`.
-Options: (a) Keep quests in-repo (`tanduna/quests.json`) and as GitHub `quest` issues until root enables `tanduna.*` MCP tools, then publish automatically / (b) Manually paste quests on tanduna.com.   Recommendation: (a) — zero wasted effort; ready to sync as soon as MCP tools arrive.
-Evidence: `tool_search` on 2026-12-08 returned no `tanduna.*` tools; local export and GitHub issues serve as canonical staging until then.
+Blocked on: Two separate prerequisites before publishing roadmap and quests natively on `https://tanduna.com/projects/lean-model-lab`:
+1. **Tool access:** `tanduna.*` MCP tools are not yet available in this session.
+2. **Owner authorization:** Explicit approval from Lucas Santana for the exact public Tanduna project/roadmap/quests payload to publish (M5 public publication gate).
+Options: (a) Stage quests in-repo (PR #14) and on GitHub (`quest` issues #4–#13) now, then present the exact payload for owner authorization once `tanduna.*` MCP access is enabled / (b) Manually publish quests on `tanduna.com` directly.   Recommendation: (a) — keeps contributors unblocked via GitHub while preserving the owner publication gate.
+Evidence: `tool_search` on 2026-12-08 returned no `tanduna.*` tools; `plan/tasks.json` and `STATUS.md` record native Tanduna publication as a separate owner-gated step.
 
 ## 2026-12-08 — Public v1.0 release publication and external-reproduction sign-off
 Task/PR: [docs/release/PUBLICATION-PACKET.md](docs/release/PUBLICATION-PACKET.md)   Branch: `main` (`v1.0.0-rc.1`)

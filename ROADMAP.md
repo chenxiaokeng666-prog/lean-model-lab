@@ -3,77 +3,154 @@
 Generated from [plan/tasks.json](plan/tasks.json); edit the canonical ledger, then run `python3 tools/generate_plan.py`. Task states and evidence live in that ledger; [STATUS.md](STATUS.md) summarizes the root execution evidence. Native publication is separate.
 
 
-## 12-Month North Star
+## 12-Month Vision: What Changes for Users
 
-Build an open, reproducible research platform for discovering and refuting LLM efficiency and quality mechanisms (source-backed catalog, immutable recipes, adversarial falsifiers, and auditable studies) combined with a local-first model-training lab (small or any size) for testing new architectures and optimization rules.
+Today, breakthroughs in LLM architectures, optimizers, and inference mechanisms are locked behind $10M+ frontier clusters and polluted by irreproducible hype—papers cherry-pick benchmarks, hide compilation/warmup/eval costs, and leave independent researchers unable to verify or compete with claims of 10x gains. In 12 months, Lean Model Lab changes the game: a single independent researcher or ML/systems engineer on a laptop or one consumer GPU can propose a radical architecture, optimizer, or serving mechanism, falsify weak assumptions in seconds, run matched local training or inference experiments with zero hidden costs, and publish an auditable discovery bundle that any skeptic can reproduce in one command.
+
+
+### North Star Target (Month 12)
+
+Make a single independent researcher on a laptop or one consumer GPU capable of discovering, proving, or refuting a 10x frontier leap in LLM training or inference—combining an open, anti-gaming research platform (50+ cataloged techniques, immutable recipes, automated falsifiers, offline workbenches) with a local-first model-training lab (small-to-any-size scaling ladder for new architectures and optimization rules), culminating in 10+ independently reproduced community studies and at least one independently confirmed mechanism that beats the strongest known baseline combination by >=2x efficiency at matched quality or statistically significant held-out quality gain at fixed compute.
 
 
 - **Primary users & contributors:** Independent researchers and ML/systems engineers who want to test efficiency and quality ideas without hype and reproduce studies on modest hardware (CPU or a single GPU).
 
 - **Public v1.0 proof bar:** An external contributor can clone the repository, run the full workflow (catalog -> proposal -> recipe -> evaluation/workbench) smoothly, and reproduce at least one bounded study with verifiable costs and quality.
 
-- **Out of scope (current stage):** Paid cloud or GPU spend, distributed clusters or training large LLMs at this stage, and multi-user SaaS dashboards (100% local-first and offline-reproducible).
-
-- **Owner direction references:** `2026-12-08-lean-model-lab-lean-model-lab-north-star-839751, 2026-12-08-lean-model-lab-lean-model-lab-first-users-06bac1, 2026-12-08-lean-model-lab-lean-model-lab-v1-proof-49c437, 2026-12-08-lean-model-lab-lean-model-lab-out-of-scope-bfc872`
+- **Out of scope (current stage):** Paid cloud or GPU spend, distributed multi-node clusters or training frontier-scale LLMs at this stage, and multi-user SaaS dashboards (100% local-first and offline-reproducible).
 
 
-## Milestones
+### What Must Be True to Hit This
+
+- Zero-friction onboarding: a fresh clone verifies environment, plan lineage, and the full model-free workflow in under 15 seconds, and reproduces a frozen study in one command.
+
+- One immutable contract spans scale: an architecture or optimizer idea proven on a 100K-param pure-Python CPU toy runs unmodified on a 10M-150M+ single-GPU PyTorch/MLX model, and scales cleanly whenever external contributors bring larger hardware.
+
+- Ironclad anti-gaming evaluators guard both training (rejecting train/val leakage, dropped steps, hidden eval/compile time, silent NaN recovery, seed cherry-picking) and inference (rejecting dropped requests, shortened outputs, tokenizer drift, hidden warmup costs).
+
+- Multi-backend parity: llama.cpp, PyTorch, MLX, and vLLM/SGLang sit behind one BackendAdapter contract so discoveries are never artifacts of a single runtime.
+
+- Negative results and refutations publish with the same visibility and rigor as breakthroughs, building an open scientific record that beats benchmark hype.
+
+
+- **Owner direction references:** `2026-12-08-lean-model-lab-lean-model-lab-north-star-839751, 2026-12-08-lean-model-lab-lean-model-lab-first-users-06bac1, 2026-12-08-lean-model-lab-lean-model-lab-v1-proof-49c437, 2026-12-08-lean-model-lab-lean-model-lab-out-of-scope-bfc872, 2026-12-08-lean-model-lab-lean-model-lab-ambition-direct-b571c1, 2026-12-08-lean-model-lab-lean-model-lab-ci-runner-and-t-377569`
+
+
+## 12-Month Quarterly Roadmap & Milestones
 
 ### M1: Contributor-Ready Open-Source Foundation (IN PROGRESS)
 
-- **Horizon:** 2026-12 (Tanduna launch)
+- **Quarter / Horizon:** Q1 (Months 1-3, Launch Wave)
+
+- **What a user can do at this stage:** Clone the repository, see the exact 12-month vision and scientific boundaries, run CI-verified model-free checks and tests, and claim a bounded contributor quest on GitHub or Tanduna.
+
+- **What ships:**
+
+  - Public GitHub Actions CI on ubuntu-latest ($0 spend) validating canonical plan lineage, unit tests, and standalone zipapp.
+
+  - Clean AGPL-3.0-only license detection and refreshed README.md, ROADMAP.md, AGENTS.md, CONTRIBUTING.md, PROGRESS.md, and BLOCKERS.md.
+
+  - In-repo Tanduna quests catalog (tanduna/quests.json), schema validator, and matching GitHub quest issues.
 
 - **Observable outcomes:**
 
-  - GitHub Actions CI passes plan self-tests, unit tests, and standalone zipapp verification on every pull request.
+  - GitHub Actions CI passes plan self-tests, unit tests, and standalone zipapp verification on pull requests.
 
-  - Repository license detects cleanly as AGPL-3.0, and README.md, ROADMAP.md, AGENTS.md, CONTRIBUTING.md, PROGRESS.md, and BLOCKERS.md are accurate and contributor-ready.
+  - gh api repos/thepianistdirector/lean-model-lab/license returns AGPL-3.0, and contributor docs accurately distinguish available capabilities from roadmap milestones.
 
-  - 6-12 well-scoped Tanduna contributor quests live in tanduna/quests.json with schema validation and matching GitHub quest issues.
+  - 10 well-scoped quests ladder directly to M2-M5 and pass automated schema validation.
 
-### M2: Frictionless External v1.0 Quickstart & Reproduction (PLANNED)
+### M2: Zero-Friction External v1.0 Quickstart & Reproduction (PLANNED)
 
-- **Horizon:** Q1 (Months 1-2)
+- **Quarter / Horizon:** Q1 (Months 1-3)
 
-- **Observable outcomes:**
+- **What a user can do at this stage:** Run `lean-model-lab doctor` and a <15s end-to-end model-free smoke test on a fresh clone, inspect the technique catalog as JSON/tables, diff any two exported studies side-by-side, and reproduce a frozen llama.cpp CPU study without hitting setup friction or monitor overhead confounds.
 
-  - A single CLI preflight command (lean-model-lab doctor) and end-to-end model-free smoke test verify a fresh clone through catalog -> proposal -> freeze -> verify -> evaluate -> workbench in under 15 seconds.
+- **What ships:**
 
-  - Side-by-side study diff CLI (study diff) reports quality, latency, throughput, token parity, and full-cost deltas with explicit UNAVAILABLE markers.
+  - `lean-model-lab doctor` preflight CLI and `tools/quickstart_smoke.py` end-to-end model-free workflow verifier.
 
-  - Controlled microbenchmark characterizes and bounds workspace resource-monitor traversal overhead without weakening disk/memory/deadline guards.
+  - Scriptable `--json` and aligned table formatting for `research catalog` and `research mechanisms`.
 
-### M3: Local-First Small-Model Training Lab (PLANNED)
+  - `study-diff` CLI for side-by-side quality, parity, latency, throughput, and full-cost comparisons.
 
-- **Horizon:** Q2 (Months 3-6)
-
-- **Observable outcomes:**
-
-  - A deterministic, seeded, pure-Python reference trainer runs a small language model end-to-end on CPU with immutable training contracts, held-out loss, exact wall/step accounting, and visible nonconvergence.
-
-  - A paired ablation harness compares two architectures or optimization rules (e.g., SGD vs AdamW, norm variants, schedules) under matched token and wall-time budgets across multiple seeds.
-
-  - Adversarial training evaluator falsifiers reject loss leakage, dropped steps, hidden evaluation costs, and non-finite gradients.
-
-### M4: Pluggable Multi-Backend Adapter Layer (CPU & Single GPU) (PLANNED)
-
-- **Horizon:** Q3 (Months 7-9)
+  - Controlled microbenchmark and bounded-overhead improvement for workspace resource monitoring (`resources.py`).
 
 - **Observable outcomes:**
 
-  - A BackendAdapter protocol decouples runner and recipe execution from llama_adapter.py, verified by a deterministic mock/echo backend.
+  - A fresh clone completes `doctor` plus `catalog -> propose -> validate -> freeze -> verify -> evaluate` in under 15 seconds in CI.
 
-  - At least one optional local backend adapter (e.g., PyTorch CPU/single-GPU or MLX) runs bounded inference and small-model training studies while keeping the core package stdlib-only.
+  - Side-by-side study diffs preserve quality failures, parity mismatches, and explicit UNAVAILABLE markers.
 
-### M5: Public v1.0 Release & Independent Community Studies (BLOCKED ON M1-M2 + OWNER APPROVAL)
+  - At least one external researcher completes an independent v1.0 reproduction with verifiable cost and quality receipts.
 
-- **Horizon:** Q4 (Months 10-12)
+### M3: Local-First Model-Training Lab (Small to Any-Size Ladder) (PLANNED)
+
+- **Quarter / Horizon:** Q2 (Months 4-6)
+
+- **What a user can do at this stage:** Define a new neural layer, attention/state-space block, or optimizer rule, run a deterministic pure-Python CPU toy training loop in seconds, scale the exact same recipe to a single-GPU PyTorch/MLX model (1M-150M params), and run paired multi-seed ablations guarded by adversarial anti-gaming training falsifiers.
+
+- **What ships:**
+
+  - Immutable training recipe contract and deterministic stdlib-only reference trainer (`src/lean_model_lab/training.py`) with SGD/AdamW, held-out loss, and explicit nonconvergence reporting.
+
+  - Paired architecture and optimizer ablation harness (`training_ablation.py`) measuring time-to-target-loss and quality-at-fixed-compute across matched seeds.
+
+  - Independent training evaluator and adversarial falsifier suite (`training_evidence.py`) catching data leakage, dropped steps, hidden eval/compile time, and silent NaN recovery.
+
+  - Optional single-GPU PyTorch/MLX training bridge scaling verified toy hypotheses to 1M-150M+ parameter models on commodity hardware.
 
 - **Observable outcomes:**
 
-  - At least one external researcher reproduces a frozen study end-to-end from a clean clone and publishes verifiable cost and quality receipts.
+  - Repeated runs with identical seeds reproduce bit-for-bit loss curves on CPU and deterministic bounded variance on single GPU.
 
-  - Public v1.0 release artifact and native Tanduna roadmap/quests are published with explicit owner authorization.
+  - At least 3 paired architecture/optimizer ablation studies (including at least one falsified/negative mechanism) publish complete raw step ledgers and wall-time accounting.
+
+  - All adversarial training defect fixtures fail validation with specific ContractError diagnostics.
+
+### M4: Universal Multi-Backend Inference & Serving Foundry (PLANNED)
+
+- **Quarter / Horizon:** Q3 (Months 7-9)
+
+- **What a user can do at this stage:** Run the same frozen inference or serving comparison across llama.cpp, PyTorch, MLX, and vLLM/SGLang on local CPU or single GPU—evaluating quantization, speculative decoding, KV-cache eviction/compression, and adaptive routing with true tail latency, memory, and sensor-measured energy.
+
+- **What ships:**
+
+  - Pluggable `BackendAdapter` protocol (`backend.py`) decoupling `runner` from `llama_adapter.py`, plus a clearly labeled `TEST_ONLY_MOCK` contract backend.
+
+  - Optional cleanly gated local adapters for PyTorch (CPU/single-GPU), MLX (Apple Silicon), and vLLM/SGLang while keeping the core package stdlib-only.
+
+  - Online serving load-sweep harness (paced/burst/queue contention/batch fragmentation) and sensor-bounded energy measurement adapters (RAPL/NVML, never TDP estimates).
+
+- **Observable outcomes:**
+
+  - Identical frozen recipes execute across at least 3 distinct local runtimes with verified tokenizer/output parity and full-cost reconciliation.
+
+  - At least 2 cross-backend quantization/speculation/KV-cache studies expose workloads where each optimization helps and where it regresses.
+
+  - Missing energy sensors remain explicitly UNAVAILABLE; measured runs carry raw sensor provenance and uncertainty.
+
+### M5: Autonomous Research Loop & Community Frontier Discoveries (BLOCKED ON M1-M4 + OWNER APPROVAL)
+
+- **Quarter / Horizon:** Q4 (Months 10-12)
+
+- **What a user can do at this stage:** Point Lean Model Lab at a bottleneck hypothesis, let it cross-check 50+ cataloged techniques and composition hazards, synthesize falsifiers and ablations, execute bounded local training or inference confirmation, and export a self-contained offline discovery manuscript + workbench that any independent researcher can verify in one command.
+
+- **What ships:**
+
+  - Expanded source-backed catalog covering 50+ training and inference technique families with explicit composition hazard rules and applicability envelopes.
+
+  - Automated hypothesis-to-falsifier-to-ablation research workflow compiling reproducible offline manuscripts and interactive HTML workbenches.
+
+  - Owner-authorized public v1.0+ release artifacts and native Tanduna roadmap/quests publication.
+
+- **Observable outcomes:**
+
+  - At least 10 frozen training and inference studies independently reproduced by external researchers on commodity hardware with raw receipts.
+
+  - At least 1 independently confirmed community mechanism beats the strongest known baseline combination by >=2x efficiency at matched quality or statistically significant held-out quality gain at fixed compute budget.
+
+  - Public release and native Tanduna publication completed with explicit owner authorization.
 
 
 ## Detailed Historical Wave Ledger
@@ -118,8 +195,6 @@ The original 27 task records, 71 edges, original Waves 0–8 and eight scientifi
 - **current owner v1 dispatch**: tanduna-v1-research-20260908-lean-model-lab supersedes the 0.4 endpoint. Reconciled once into the existing project/native goal by root; fourteen previously unstarted Wave 30/31 task definitions are preserved as superseded scope. Current v1 acceptance is unmet. The full owner instruction is recorded by root in docs/V1-CONTRACT.md and STATUS.md.
 
 - **bounded v1 local verification**: Original research matrices, separate three-cell reproduction, clean same-host package/recovery and actual offline artifact browser checks have scoped local evidence. Exact source/CLI/research delivery and public drafts are prepared; overall v1 public/external/human acceptance remains incomplete.
-
-- **owner direction (2026-12-08)**: Lucas Santana (2026-12-08): 12-month north star combines an open reproducible LLM efficiency/quality research platform with a local-first model-training lab for new architectures and optimization rules; primary users are independent researchers and ML/systems engineers on modest hardware (CPU / 1 GPU); public v1.0 must prove frictionless external clone-to-reproduction; paid cloud/GPU spend, large distributed LLM training, and SaaS dashboards remain out of scope.
 
 
 ## Wave 0: Accepted architecture and planning foundation

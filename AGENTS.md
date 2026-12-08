@@ -2,12 +2,13 @@
 
 Instructions for human and agent contributors working in `lean-model-lab`.
 
-## Owner Direction (2026-12-08)
+## Owner Direction & 12-Month Vision (2026-12-08)
 
-- **12-Month North Star:** Build an open, reproducible research platform for discovering and refuting LLM efficiency and quality mechanisms (source-backed catalog, immutable recipes, adversarial falsifiers, and auditable studies) combined with a local-first model-training lab (small or any size) for testing new architectures and optimization rules (`owner: 2026-12-08-lean-model-lab-lean-model-lab-north-star-839751`).
+- **Purpose & 12-Month Vision:** Make a single independent researcher on a laptop or one consumer GPU capable of discovering, proving, or refuting a 10× frontier leap in LLM training or inference—and shipping an auditable discovery bundle any skeptic can reproduce in one command. Combines an open, reproducible LLM efficiency/quality research platform (catalog, immutable recipes, adversarial falsifiers, auditable studies) with a local-first model-training lab (small to any size as hardware allows) for testing new architectures and optimization rules (`owner: 2026-12-08-lean-model-lab-lean-model-lab-north-star-839751`, `2026-12-08-lean-model-lab-lean-model-lab-ambition-direct-b571c1`).
 - **Primary Users & Contributors:** Independent researchers and ML/systems engineers who want to test efficiency/quality ideas without hype and reproduce studies on modest hardware (CPU or a single GPU) (`owner: 2026-12-08-lean-model-lab-lean-model-lab-first-users-06bac1`).
 - **Public v1.0 Proof Bar:** An external contributor can clone the repository, run the full workflow (`catalog -> proposal -> recipe -> evaluation/workbench`) smoothly, and reproduce at least one bounded study with verifiable costs and quality (`owner: 2026-12-08-lean-model-lab-lean-model-lab-v1-proof-49c437`).
-- **Out of Scope (Current Stage):** No paid cloud or GPU spend, no distributed clusters or training of large LLMs right now, and no multi-user SaaS dashboards. Everything stays 100% local-first and offline-reproducible (`owner: 2026-12-08-lean-model-lab-lean-model-lab-out-of-scope-bfc872`).
+- **Out of Scope (Current Stage):** No paid cloud or GPU spend, no distributed clusters or training frontier-scale LLMs right now, and no multi-user SaaS dashboards. Everything stays 100% local-first and offline-reproducible (`owner: 2026-12-08-lean-model-lab-lean-model-lab-out-of-scope-bfc872`).
+- **CI Policy:** Public-repo GitHub Actions CI runs on GitHub-hosted `ubuntu-latest` ($0 spend, 0 InstaBox starts) triggered on `pull_request` and `workflow_dispatch` so external contributor PRs run automated checks (`owner: 2026-12-08-lean-model-lab-lean-model-lab-ci-runner-and-t-377569`).
 
 ## Architecture & Key Paths
 
@@ -27,9 +28,9 @@ Instructions for human and agent contributors working in `lean-model-lab`.
 
 ## Commands & Verification
 
-Core code must remain Python 3.12+ standard-library-only with zero mandatory third-party runtime dependencies. Any optional backend/training dependency (e.g., PyTorch, MLX) must be cleanly gated and never required for `unittest` or model-free CLI commands.
+Core code must remain Python 3.12+ standard-library-only with zero mandatory third-party runtime dependencies. Any optional backend/training dependency (e.g., PyTorch, MLX, vLLM) must be cleanly gated and never required for `unittest` or model-free CLI commands.
 
-Run full suites in CI or on an off-Mac Linux box (never run heavy test suites, builds, or inference jobs on a local Mac under the owner's host-load rule):
+Run full suites in CI or on an off-Mac Linux box (never run heavy test suites, builds, or inference/training jobs on a local Mac under the owner's host-load rule):
 
 ```sh
 # 1. Canonical plan, lineage hashes, and projection checks
@@ -53,8 +54,8 @@ python3 tools/validate_plan.py --self-test
 
 ## Non-Negotiable Scientific & Engineering Invariants
 
-1. **No gaming:** Never achieve speedups by dropping requests, shortening outputs, altering tokenizers, relaxing quality gates, or hiding startup/compilation/evaluation/retry costs.
-2. **Negative results stay visible:** Failed, inconclusive, OOM, or regressed experiments remain in the permanent record. Test fixtures and synthetic previews are never reported as measured LLM claims.
+1. **No gaming:** Never achieve speedups or quality gains by dropping requests, shortening outputs, altering tokenizers, leaking validation data, skipping steps, relaxing quality gates, or hiding compile/startup/evaluation/retry costs.
+2. **Negative results stay visible:** Failed, nonconvergent, OOM, or regressed experiments remain in the permanent record. Test fixtures and synthetic previews are never reported as measured LLM claims.
 3. **Immutable lineage & outputs:** Never alter `plan/lineage/821c6364/*` or overwrite frozen study outputs in place. Use fresh directories for corrective runs.
 4. **Honest capability boundaries:** A catalog entry or proposal schema never implies backend execution support. Unsupported capabilities remain explicitly marked (`NOT_IMPLEMENTED` / `NOT_ADMITTED`), and missing telemetry remains `UNAVAILABLE`.
 5. **No unapproved spend or secrets:** Never invoke paid APIs, cloud GPUs, or automatic weight downloads without explicit owner approval. Never log or commit secrets.
@@ -62,6 +63,7 @@ python3 tools/validate_plan.py --self-test
 
 ## Contributing & Quests
 
-- Pick a bounded quest from `tanduna/quests.json` (once published) or GitHub issues labeled `quest` / `good first issue`, or coordinate on [Tanduna](https://tanduna.com/projects/lean-model-lab).
+- Pick a bounded task from open GitHub issues labeled `quest` / `good first issue` or `TASKS.md` (with `tanduna/quests.json` landing in PR #14 and native Tanduna publication tracked in `BLOCKERS.md`).
+- Every quest must ladder cleanly up to the 12-month quarterly roadmap in `ROADMAP.md`.
 - One task per branch and pull request; add a failing test first, make the smallest change that turns it green, and keep PRs focused and auditable.
 - Write code, docs, and commit messages in English.
