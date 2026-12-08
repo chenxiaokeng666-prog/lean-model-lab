@@ -25,6 +25,9 @@ jobs:
       - name: Validate Tanduna contributor quests
         run: python3 tools/validate_quests.py
 
+      - name: Check catalog sources (offline)
+        run: python3 tools/check_catalog_sources.py
+
       - name: Run unit test suite
         run: |
           mkdir -p .cache/tmp
