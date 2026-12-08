@@ -11345,7 +11345,7 @@
         "id": "M1",
         "title": "Contributor-Ready Open-Source Foundation",
         "horizon": "Q1 (Months 1-3, Launch Wave)",
-        "status": "IN PROGRESS",
+        "status": "DONE",
         "userCanDo": "Clone the repository, see the exact 12-month vision and scientific boundaries, run CI-verified model-free checks and tests, and claim a bounded contributor quest on GitHub or Tanduna.",
         "whatShips": [
           "Public GitHub Actions CI on ubuntu-latest ($0 spend) validating canonical plan lineage, unit tests, and standalone zipapp.",
@@ -11362,7 +11362,7 @@
         "id": "M2",
         "title": "Zero-Friction External v1.0 Quickstart & Reproduction",
         "horizon": "Q1 (Months 1-3)",
-        "status": "PLANNED",
+        "status": "IN PROGRESS",
         "userCanDo": "Run `lean-model-lab doctor` and a <15s end-to-end model-free smoke test on a fresh clone, inspect the technique catalog as JSON/tables, diff any two exported studies side-by-side, and reproduce a frozen llama.cpp CPU study without hitting setup friction or monitor overhead confounds.",
         "whatShips": [
           "`lean-model-lab doctor` preflight CLI and `tools/quickstart_smoke.py` end-to-end model-free workflow verifier.",
@@ -11380,7 +11380,7 @@
         "id": "M3",
         "title": "Local-First Model-Training Lab (Small to Any-Size Ladder)",
         "horizon": "Q2 (Months 4-6)",
-        "status": "PLANNED",
+        "status": "IN PROGRESS",
         "userCanDo": "Define a new neural layer, attention/state-space block, or optimizer rule, run a deterministic pure-Python CPU toy training loop in seconds, scale the exact same recipe to a single-GPU PyTorch/MLX model (1M-150M params), and run paired multi-seed ablations guarded by adversarial anti-gaming training falsifiers.",
         "whatShips": [
           "Immutable training recipe contract and deterministic stdlib-only reference trainer (`src/lean_model_lab/training.py`) with SGD/AdamW, held-out loss, and explicit nonconvergence reporting.",

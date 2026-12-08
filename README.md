@@ -7,10 +7,11 @@
 - **Available today (`1.0.0` local candidate `v1.0.0-rc.1`; no public release yet):**
   - **Model-free research control plane:** Source-backed catalog of inference and training techniques, research proposal validation/freezing/verification, composition interaction analysis, immutable recipes (`v1`–`v3`), strict independent anti-gaming evaluation, and an offline accessible HTML workbench.
   - **Real CPU inference & serving workflow:** Pinned `llama.cpp` profiles (`Qwen2.5-0.5B` and `Qwen2.5-14B-Instruct`), durable crash/recovery journaling, full-wall cost accounting, and redacted evidence exports.
+  - **Environment preflight and reference trainer:** `lean-model-lab doctor` checks Python, workspace, the frozen workload, disk/memory visibility and optional backends without loading models; `lean-model-lab train` runs a deterministic pure-Python tiny-LM training contract and reference trainer (first rung of the M3 training ladder; a CPU reference for mechanism tests, not an LLM quality claim).
   - **Three completed bounded local research studies** (quality-constrained prefix-cache serving, negative candidate dependency-slicing & empirical routing controller, and systems prefix-reuse vs omission) plus separate three-cell reproduction receipts — see [Findings Overview](docs/release/FINDINGS-OVERVIEW.md), [PROGRESS.md](PROGRESS.md), and [STATUS.md](STATUS.md).
 - **In progress over the next 12 months (not yet implemented today — see [ROADMAP.md](ROADMAP.md)):**
-  - **Q1 (M1–M2):** Contributor-ready open-source foundation, `lean-model-lab doctor` + <15s fresh-clone quickstart smoke, `study diff`, bounded resource-monitor overhead, and first external human reproductions.
-  - **Q2 (M3):** **Local-first model-training lab** — seeded pure-Python reference trainer scaling to PyTorch/MLX single-GPU models (1M–150M+ params), paired architecture & optimizer ablation harness (attention/state-space variants, norms, optimizers, schedules), and adversarial training evaluator falsifiers.
+  - **Q1 (M1–M2):** Contributor-ready open-source foundation (done), `lean-model-lab doctor` (shipped) + <15s fresh-clone quickstart smoke, `study diff`, bounded resource-monitor overhead, and first external human reproductions.
+  - **Q2 (M3):** **Local-first model-training lab** — seeded pure-Python reference trainer (shipped) scaling to PyTorch/MLX single-GPU models (1M–150M+ params), paired architecture & optimizer ablation harness (attention/state-space variants, norms, optimizers, schedules), and adversarial training evaluator falsifiers.
   - **Q3 (M4):** **Universal multi-backend inference & serving foundry** — pluggable `BackendAdapter` across `llama.cpp`, PyTorch, MLX, and vLLM/SGLang with quantization, speculation, KV-cache, and sensor-measured energy accounting.
   - **Q4 (M5):** **Autonomous hypothesis-to-refutation research loop & community frontier breakthroughs** — 50+ cataloged methods, 10+ independently reproduced external studies, and at least one independently confirmed mechanism beating the strongest baseline combination by ≥2× efficiency at matched quality or statistically significant held-out quality gain at fixed compute.
 - **Explicitly out of scope at this stage:** Paid cloud/GPU spend, distributed multi-node clusters or training frontier-scale LLMs right now, and multi-user SaaS dashboards (100% local-first and offline-reproducible).
@@ -20,6 +21,9 @@
 Requires Python 3.12+ (core package uses only the Python standard library; no third-party packages required).
 
 ```sh
+# 0. Check your environment and checkout (model-free, no network)
+PYTHONPATH=src python3 -m lean_model_lab doctor
+
 # 1. Inspect the source-backed technique catalog and registered mechanisms
 PYTHONPATH=src python3 -m lean_model_lab research catalog
 PYTHONPATH=src python3 -m lean_model_lab research mechanisms
@@ -33,6 +37,13 @@ python3 tools/validate_plan.py --self-test
 # 4. Run the full unit test suite (model-free; no model weights downloaded)
 mkdir -p .cache/tmp
 PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest discover -s tests -v
+```
+
+Train the default tiny character-level model with the deterministic reference trainer (pure Python, under a second on a laptop CPU; every step, held-out evaluation and nanosecond is in the ledger):
+
+```sh
+PYTHONPATH=src python3 -m lean_model_lab train create-recipe --output .cache/train-recipe.json
+PYTHONPATH=src python3 -m lean_model_lab train run --recipe .cache/train-recipe.json --output .cache/train-run.json
 ```
 
 Build and run a standalone local zipapp archive without installing a package:
@@ -57,7 +68,7 @@ For real `llama.cpp` CPU inference runs, recovery, and offline evidence bundle i
 Contributions are welcome from independent researchers and ML/systems engineers:
 
 1. **Via GitHub PR (active today):** Pick an open issue labeled `quest` or `good first issue` (see [#4–#16](https://github.com/thepianistdirector/lean-model-lab/issues?q=is%3Aissue+is%3Aopen+label%3Aquest)) or browse the [249 contributor tasks](TASKS.md), read [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md), write a failing test first, and open a focused pull request against `main`.
-2. **Via [Tanduna](https://tanduna.com/projects/lean-model-lab):** Project coordination lives on Tanduna (`https://tanduna.com/projects/lean-model-lab`). The in-repo quest catalog lives in [tanduna/quests.json](tanduna/quests.json) (validated in CI by `tools/validate_quests.py`); native publication on `tanduna.com` separately awaits `tanduna.*` MCP access and owner authorization ([BLOCKERS.md](BLOCKERS.md)).
+2. **Via [Tanduna](https://tanduna.com/projects/lean-model-lab):** Project coordination lives on Tanduna (`https://tanduna.com/projects/lean-model-lab`). The in-repo quest catalog lives in [tanduna/quests.json](tanduna/quests.json) (validated in CI by `tools/validate_quests.py`; `status: OPEN` quests are free to pick up). The [Tanduna project page](https://tanduna.com/projects/lean-model-lab) carries the same roadmap and the open quests as tasks; linking the GitHub repository there is tracked in [BLOCKERS.md](BLOCKERS.md).
 
 See also [ROADMAP.md](ROADMAP.md), [ARCHITECTURE.md](ARCHITECTURE.md), [EXPERIMENTS.md](EXPERIMENTS.md), [docs/RESEARCH-MISSION.md](docs/RESEARCH-MISSION.md), and [PROGRESS.md](PROGRESS.md).
 

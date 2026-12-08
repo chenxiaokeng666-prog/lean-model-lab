@@ -38,7 +38,7 @@ Make a single independent researcher on a laptop or one consumer GPU capable of 
 
 ## 12-Month Quarterly Roadmap & Milestones
 
-### M1: Contributor-Ready Open-Source Foundation (IN PROGRESS)
+### M1: Contributor-Ready Open-Source Foundation (DONE)
 
 - **Quarter / Horizon:** Q1 (Months 1-3, Launch Wave)
 
@@ -60,7 +60,7 @@ Make a single independent researcher on a laptop or one consumer GPU capable of 
 
   - 12 well-scoped quests ladder directly to M2-M5 and pass automated schema validation.
 
-### M2: Zero-Friction External v1.0 Quickstart & Reproduction (PLANNED)
+### M2: Zero-Friction External v1.0 Quickstart & Reproduction (IN PROGRESS)
 
 - **Quarter / Horizon:** Q1 (Months 1-3)
 
@@ -84,7 +84,7 @@ Make a single independent researcher on a laptop or one consumer GPU capable of 
 
   - At least one external researcher completes an independent v1.0 reproduction with verifiable cost and quality receipts.
 
-### M3: Local-First Model-Training Lab (Small to Any-Size Ladder) (PLANNED)
+### M3: Local-First Model-Training Lab (Small to Any-Size Ladder) (IN PROGRESS)
 
 - **Quarter / Horizon:** Q2 (Months 4-6)
 

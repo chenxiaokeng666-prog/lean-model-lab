@@ -69,6 +69,15 @@ class QuestsCatalogTests(unittest.TestCase):
         bad_issue_num['quests'][0]['github_issue'] = 'https://github.com/thepianistdirector/lean-model-lab/issues/0'
         self.assertTrue(tool.validate_quests_data(bad_issue_num))
 
+        for bad_status in (None, 'CLAIMED', ['DONE']):
+            bad = copy.deepcopy(base)
+            bad['quests'][0]['status'] = bad_status
+            self.assertTrue(tool.validate_quests_data(bad), bad_status)
+
+        no_status = copy.deepcopy(base)
+        del no_status['quests'][0]['status']
+        self.assertTrue(tool.validate_quests_data(no_status))
+
         dup_issue = copy.deepcopy(base)
         dup_issue['quests'][1]['github_issue'] = dup_issue['quests'][0]['github_issue']
         self.assertTrue(tool.validate_quests_data(dup_issue))
