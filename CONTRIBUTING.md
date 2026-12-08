@@ -8,7 +8,7 @@ Thank you for contributing to **Lean Model Lab**! Our 12-month goal is to make a
 2. Review [ARCHITECTURE.md](ARCHITECTURE.md) and [EXPERIMENTS.md](EXPERIMENTS.md) if your change touches contracts, evaluators, runners, or training loops.
 3. Choose a bounded task:
    - **GitHub (active today):** Pick an open issue labeled `quest` or `good first issue`, or browse the [canonical task ledger](TASKS.md).
-   - **Tanduna:** Follow project coordination on [Tanduna](https://tanduna.com/projects/lean-model-lab). The in-repo `tanduna/quests.json` mirror lands in PR #14, and native Tanduna quest publication is tracked in [BLOCKERS.md](BLOCKERS.md).
+   - **Tanduna:** Follow project coordination on [Tanduna](https://tanduna.com/projects/lean-model-lab) and browse the in-repo quest catalog in [tanduna/quests.json](tanduna/quests.json) (`python3 tools/validate_quests.py`). Native Tanduna quest publication is tracked in [BLOCKERS.md](BLOCKERS.md).
 
 ## Workflow & Pull Requests
 

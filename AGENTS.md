@@ -63,7 +63,7 @@ python3 tools/validate_plan.py --self-test
 
 ## Contributing & Quests
 
-- Pick a bounded task from open GitHub issues labeled `quest` / `good first issue` or `TASKS.md` (with `tanduna/quests.json` landing in PR #14 and native Tanduna publication tracked in `BLOCKERS.md`).
+- Pick a bounded task from [tanduna/quests.json](tanduna/quests.json), open GitHub issues labeled `quest` / `good first issue`, or `TASKS.md` (native Tanduna publication is tracked in `BLOCKERS.md`).
 - Every quest must ladder cleanly up to the 12-month quarterly roadmap in `ROADMAP.md`.
 - One task per branch and pull request; add a failing test first, make the smallest change that turns it green, and keep PRs focused and auditable.
 - Write code, docs, and commit messages in English.
