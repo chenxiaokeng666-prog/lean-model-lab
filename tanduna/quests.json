@@ -38,7 +38,7 @@
         "`research catalog --format table` renders a compact aligned table of technique id, domain, family, and local support status (supporting `--domain` and `--available-only` filters).",
         "`research mechanisms --format table` renders a compact summary displaying registered mechanism IDs, workload families, and context record counts separately (matching its existing output structure).",
         "Default output remains valid JSON for existing callers, and `--pretty` emits deterministic indented sorted-key JSON.",
-        "All existing tests in `tests/test_research.py` and `tests/test_cli.py` continue to pass unchanged, plus new unit tests covering `--format table`, default JSON, and `--pretty` for both subcommands."
+        "All existing tests in `tests/test_research.py` and `tests/test_cli.py` continue to pass unchanged, plus new unit tests covering `--format table`, default JSON, and `--pretty` for both subcommands (including filtered `--domain` and `--available-only` queries on `research catalog`)."
       ],
       "scope_paths": [
         "src/lean_model_lab/cli.py",
