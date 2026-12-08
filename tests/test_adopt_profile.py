@@ -124,10 +124,10 @@ class AdoptProfileTests(unittest.TestCase):
     def test_v2_source_allocation_is_preserved_without_merging_intervals(self):
         old = copy.deepcopy(self.allocation)
         old['allocation_id'] = 'adopt-inert-prior'
-        old['started_ns'] -= 1000 * 10**9
+        old['started_ns'] = 1
         old['deadline_ns'] = old['started_ns'] + old['limits']['full_wall_seconds'] * 10**9
         for index, record in enumerate(self.source['records']):
-            record['started_ns'] = old['started_ns'] + (index + 1) * 10**9
+            record['started_ns'] = old['started_ns'] + (index + 1) * 10**6
             record['finished_ns'] = record['started_ns'] + 500000
         self.source.update(schema_version=2, allocation=old,
                            resource_observations={'maximum_observed_aggregate_rss_bytes': 1,
