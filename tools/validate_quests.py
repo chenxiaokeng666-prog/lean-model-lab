@@ -13,6 +13,7 @@ QUEST_ID_RE = re.compile(r'^Q-\d{3}$')
 GITHUB_ISSUE_RE = re.compile(r'^https://github\.com/thepianistdirector/lean-model-lab/issues/[1-9]\d*$')
 DIFFICULTIES = {'easy', 'medium', 'hard'}
 MILESTONES = {'M2', 'M3', 'M4', 'M5'}
+STATUSES = {'OPEN', 'DONE'}
 REQUIRED_TOP_KEYS = {'schema_version', 'project', 'repo', 'tanduna_url', 'quests'}
 REQUIRED_QUEST_KEYS = {
     'id',
@@ -26,6 +27,7 @@ REQUIRED_QUEST_KEYS = {
     'milestone',
     'labels',
     'github_issue',
+    'status',
 }
 
 
@@ -115,6 +117,10 @@ def validate_quests_data(data: Any) -> list[str]:
             errors.append(f'{label}: labels must be a string list containing "quest"')
         elif difficulty == 'easy' and 'good first issue' not in labels:
             errors.append(f'{label}: easy quests must include "good first issue" label')
+
+        status = q['status']
+        if not isinstance(status, str) or status not in STATUSES:
+            errors.append(f'{label}: status must be one of {sorted(STATUSES)}')
 
         gh_issue = q['github_issue']
         if not isinstance(gh_issue, str) or not GITHUB_ISSUE_RE.fullmatch(gh_issue):

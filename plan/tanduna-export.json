@@ -30,7 +30,8 @@
       "waveNameCharacters": 80,
       "tasks": 1000,
       "dependencyEntries": 1000
-    }
+    },
+    "projectPageState": "2026-12-08: the native task plan above is still not published. Separately, the current Tanduna project (prj_59713681936cfeb5562040977615fdca, recreated after the 2026-09-08 read-back of prj_9fed8235f17a02a46fb64411f806a2bc) carries the 12-month roadmap story and the ten OPEN quests from tanduna/quests.json as READY maintainer tasks; the GitHub repository is not yet linked there (BLOCKERS.md)."
   },
   "objective": "Build Lean Model Lab v1.0 as an externally usable research platform for ambitious model-efficiency mechanisms, and produce three reproducible quality-and-cost findings, including a substantive new-mechanism investigation.",
   "counts": {

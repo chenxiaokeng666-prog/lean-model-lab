@@ -28,7 +28,8 @@
         "good first issue",
         "enhancement"
       ],
-      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/4"
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/4",
+      "status": "DONE"
     },
     {
       "id": "Q-002",
@@ -55,7 +56,8 @@
         "good first issue",
         "enhancement"
       ],
-      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/5"
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/5",
+      "status": "OPEN"
     },
     {
       "id": "Q-003",
@@ -81,7 +83,8 @@
         "good first issue",
         "enhancement"
       ],
-      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/6"
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/6",
+      "status": "OPEN"
     },
     {
       "id": "Q-004",
@@ -106,7 +109,8 @@
         "good first issue",
         "enhancement"
       ],
-      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/7"
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/7",
+      "status": "OPEN"
     },
     {
       "id": "Q-005",
@@ -130,7 +134,8 @@
         "quest",
         "enhancement"
       ],
-      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/8"
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/8",
+      "status": "OPEN"
     },
     {
       "id": "Q-006",
@@ -155,7 +160,8 @@
         "quest",
         "enhancement"
       ],
-      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/9"
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/9",
+      "status": "DONE"
     },
     {
       "id": "Q-007",
@@ -181,7 +187,8 @@
         "quest",
         "enhancement"
       ],
-      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/10"
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/10",
+      "status": "OPEN"
     },
     {
       "id": "Q-008",
@@ -204,7 +211,8 @@
         "quest",
         "enhancement"
       ],
-      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/11"
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/11",
+      "status": "OPEN"
     },
     {
       "id": "Q-009",
@@ -228,7 +236,8 @@
         "quest",
         "enhancement"
       ],
-      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/12"
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/12",
+      "status": "OPEN"
     },
     {
       "id": "Q-010",
@@ -253,7 +262,8 @@
         "quest",
         "enhancement"
       ],
-      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/13"
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/13",
+      "status": "OPEN"
     },
     {
       "id": "Q-011",
@@ -277,7 +287,8 @@
         "quest",
         "enhancement"
       ],
-      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/15"
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/15",
+      "status": "OPEN"
     },
     {
       "id": "Q-012",
@@ -301,7 +312,8 @@
         "quest",
         "enhancement"
       ],
-      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/16"
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/16",
+      "status": "OPEN"
     }
   ],
   "vision_summary": "Make a single independent researcher on a laptop or one consumer GPU capable of discovering, proving, or refuting a 10x frontier leap in LLM training or inference—and shipping an auditable discovery bundle any skeptic can reproduce in one command."

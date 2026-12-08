@@ -19,6 +19,8 @@ Instructions for human and agent contributors working in `lean-model-lab`.
   - `llama_adapter.py`, `runner.py`, `runner_recipe.py`, `session.py`, `recovery.py`, `process_guard.py`, `resources.py` — Pinned `llama.cpp` CPU execution, crash-safe journaling, and resource/process guards
   - `evidence.py`, `evidence_v2.py`, `evidence_v3.py`, `study_report.py`, `report.py`, `workbench.py` — Strict independent evaluator, full-cost accounting, and offline HTML workbench
   - `context_slice.py`, `acceptance_controller.py`, `controller_training.py` — Candidate context-slicing mechanism and empirical routing controller
+  - `training.py` — Immutable training recipe contract and deterministic pure-Python tiny-LM reference trainer (M3 foundation; `train` CLI)
+  - `doctor.py` — Model-free environment and workspace preflight (`doctor` CLI)
 - `tools/` — Plan generator/validator (`generate_plan.py`, `validate_plan.py`), zipapp packager (`build_archive.py`), study export/audit/recovery tools
 - `plan/tasks.json` — Canonical planning ledger; `ROADMAP.md`, `TASKS.md`, and `plan/tanduna-export.json` are generated projections (never edit `ROADMAP.md` or `TASKS.md` by hand; edit `plan/tasks.json` and run `python3 tools/generate_plan.py`)
 - `plan/lineage/821c6364/` — Immutable historical snapshot verified by SHA-256 in `tools/validate_plan.py`; never modify these files
@@ -63,7 +65,7 @@ python3 tools/validate_plan.py --self-test
 
 ## Contributing & Quests
 
-- Pick a bounded task from [tanduna/quests.json](tanduna/quests.json), open GitHub issues labeled `quest` / `good first issue`, or `TASKS.md` (native Tanduna publication is tracked in `BLOCKERS.md`).
+- Pick a bounded task from [tanduna/quests.json](tanduna/quests.json) (entries with `"status": "OPEN"`), open GitHub issues labeled `quest` / `good first issue`, or `TASKS.md` (the same quests are tasks on the Tanduna project page; repository linking there is tracked in `BLOCKERS.md`).
 - Every quest must ladder cleanly up to the 12-month quarterly roadmap in `ROADMAP.md`.
 - One task per branch and pull request; add a failing test first, make the smallest change that turns it green, and keep PRs focused and auditable.
 - Write code, docs, and commit messages in English.

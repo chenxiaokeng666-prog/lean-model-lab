@@ -38,7 +38,7 @@ Make a single independent researcher on a laptop or one consumer GPU capable of 
 
 ## 12-Month Quarterly Roadmap & Milestones
 
-### M1: Contributor-Ready Open-Source Foundation (IN PROGRESS)
+### M1: Contributor-Ready Open-Source Foundation (DONE)
 
 - **Quarter / Horizon:** Q1 (Months 1-3, Launch Wave)
 
@@ -60,7 +60,7 @@ Make a single independent researcher on a laptop or one consumer GPU capable of 
 
   - 12 well-scoped quests ladder directly to M2-M5 and pass automated schema validation.
 
-### M2: Zero-Friction External v1.0 Quickstart & Reproduction (PLANNED)
+### M2: Zero-Friction External v1.0 Quickstart & Reproduction (IN PROGRESS)
 
 - **Quarter / Horizon:** Q1 (Months 1-3)
 
@@ -84,7 +84,7 @@ Make a single independent researcher on a laptop or one consumer GPU capable of 
 
   - At least one external researcher completes an independent v1.0 reproduction with verifiable cost and quality receipts.
 
-### M3: Local-First Model-Training Lab (Small to Any-Size Ladder) (PLANNED)
+### M3: Local-First Model-Training Lab (Small to Any-Size Ladder) (IN PROGRESS)
 
 - **Quarter / Horizon:** Q2 (Months 4-6)
 
@@ -1114,6 +1114,8 @@ The original 27 task records, 71 edges, original Waves 0–8 and eight scientifi
 ## Publication and access
 
 Native publication status: **NOT PUBLISHED**. 0.1 IS NOT YET RELEASED. Publication must replace this status with the verified versioned public artifact and exact obtain → verify → preflight → run both arms → evaluate → inspect → recover steps. Current supported source instructions are in README.md; no external completion is claimed. The owner-authorized 0.2/0.3/0.4 continuation targets useful local candidates only; no new public artifact or native platform publication has been authorized.
+
+Current project page: 2026-12-08: the native task plan above is still not published. Separately, the current Tanduna project (prj_59713681936cfeb5562040977615fdca, recreated after the 2026-09-08 read-back of prj_9fed8235f17a02a46fb64411f806a2bc) carries the 12-month roadmap story and the ten OPEN quests from tanduna/quests.json as READY maintainer tasks; the GitHub repository is not yet linked there (BLOCKERS.md).
 
 
 Required destinations: [public roadmap](https://tanduna.com/projects/lean-model-lab/roadmap), [native tasks](https://tanduna.com/p/lean-model-lab/tasks). A prepared export or DISCUSSION proposal is not published or accepted work.
