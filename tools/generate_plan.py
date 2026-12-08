@@ -31,8 +31,37 @@ def render(plan: dict) -> dict[str, str]:
     task_lines += ['## Source mapping and history\n','Each row preserves original identity, frozen revision, acceptance, predecessors and history in the canonical mapping; platform IDs remain null until supported creation returns them.\n', '| Original source | Treatment | Successors |\n| --- | --- | --- |\n']
     for m in plan['sourceMappings']:
         task_lines.append(f"| {m['sourceId']} | {m['treatment']} | {', '.join(m['successorIds'])} |\n")
-    road = ['# Lean Model Lab outcome roadmap\n',intro,
-            plan['objective']+'\n\n',f"{len(tasks)} active task outcomes; {len(waves)} waves; "+str(sum(len(t['dependsOn']) for t in tasks))+' explicit prerequisite edges.\n',
+    road = ['# Lean Model Lab outcome roadmap\n',intro]
+    direction = plan.get('direction')
+    if isinstance(direction, dict):
+        road.append('## 12-Month Vision: What Changes for Users\n')
+        road.append(direction['whatChangesForUsers'] + '\n\n')
+        road.append('### North Star Target (Month 12)\n')
+        road.append(direction['northStar'] + '\n\n')
+        road.append(f"- **Primary users & contributors:** {direction['firstUsers']}\n")
+        road.append(f"- **Public v1.0 proof bar:** {direction['v1Proof']}\n")
+        road.append(f"- **Out of scope (current stage):** {direction['outOfScope']}\n")
+        if direction.get('whatMustBeTrue'):
+            road.append('\n### What Must Be True to Hit This\n')
+            for cond in direction['whatMustBeTrue']:
+                road.append(f"- {cond}\n")
+        if direction.get('ownerRefs'):
+            road.append(f"\n- **Owner direction references:** `{', '.join(direction['ownerRefs'])}`\n")
+        road.append('\n## 12-Month Quarterly Roadmap & Milestones\n')
+        for m in direction.get('milestones', []):
+            road.append(f"### {m['id']}: {m['title']} ({m['status']})\n")
+            road.append(f"- **Quarter / Horizon:** {m['horizon']}\n")
+            if m.get('userCanDo'):
+                road.append(f"- **What a user can do at this stage:** {m['userCanDo']}\n")
+            if m.get('whatShips'):
+                road.append('- **What ships:**\n')
+                for item in m['whatShips']:
+                    road.append(f"  - {item}\n")
+            road.append('- **Observable outcomes:**\n')
+            for outcome in m['observableOutcomes']:
+                road.append(f"  - {outcome}\n")
+        road.append('\n## Detailed Historical Wave Ledger\n')
+    road += [plan['objective']+'\n\n',f"{len(tasks)} active task outcomes; {len(waves)} waves; "+str(sum(len(t['dependsOn']) for t in tasks))+' explicit prerequisite edges.\n',
             'The original 27 task records, 71 edges, original Waves 0–8 and eight scientific gates are preserved verbatim in [historical roadmap](plan/lineage/821c6364/ROADMAP.md). The new narrow inference path does not mark training or analytical predecessors complete.\n',
             '## Evidence and scope\n']
     for fact in plan['facts']: road.append(f"- **{fact['kind']}**: {fact['text']}\n")
