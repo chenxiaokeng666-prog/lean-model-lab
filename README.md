@@ -7,7 +7,7 @@
 - **Available today (`1.0.0` local candidate `v1.0.0-rc.1`; no public release yet):**
   - **Model-free research control plane:** Source-backed catalog of inference and training techniques, research proposal validation/freezing/verification, composition interaction analysis, immutable recipes (`v1`–`v3`), strict independent anti-gaming evaluation, and an offline accessible HTML workbench.
   - **Real CPU inference & serving workflow:** Pinned `llama.cpp` profiles (`Qwen2.5-0.5B` and `Qwen2.5-14B-Instruct`), durable crash/recovery journaling, full-wall cost accounting, and redacted evidence exports.
-  - **Environment preflight and reference trainer:** `lean-model-lab doctor` checks Python, workspace, the frozen workload, disk/memory visibility and optional backends without loading models; `lean-model-lab train` runs a deterministic pure-Python tiny-LM training contract and reference trainer (first rung of the M3 training ladder; a CPU reference for mechanism tests, not an LLM quality claim).
+  - **On `main` since the `v1.0.0-rc.1` tag (not in the tagged candidate) — environment preflight and reference trainer:** `lean-model-lab doctor` checks Python, workspace, the frozen workload, disk/memory visibility and optional backends without loading models; `lean-model-lab train` runs a deterministic pure-Python tiny-LM training contract and reference trainer (first rung of the M3 training ladder; a CPU reference for mechanism tests, not an LLM quality claim).
   - **Three completed bounded local research studies** (quality-constrained prefix-cache serving, negative candidate dependency-slicing & empirical routing controller, and systems prefix-reuse vs omission) plus separate three-cell reproduction receipts — see [Findings Overview](docs/release/FINDINGS-OVERVIEW.md), [PROGRESS.md](PROGRESS.md), and [STATUS.md](STATUS.md).
 - **In progress over the next 12 months (not yet implemented today — see [ROADMAP.md](ROADMAP.md)):**
   - **Q1 (M1–M2):** Contributor-ready open-source foundation (done), `lean-model-lab doctor` (shipped) + <15s fresh-clone quickstart smoke, `study diff`, bounded resource-monitor overhead, and first external human reproductions.
@@ -18,7 +18,7 @@
 
 ## Quick Start
 
-Requires Python 3.12+ (core package uses only the Python standard library; no third-party packages required).
+The quick start targets the `main` branch (`doctor` and `train` are not in the `v1.0.0-rc.1` tag). Requires Python 3.12+ (core package uses only the Python standard library; no third-party packages required).
 
 ```sh
 # 0. Check your environment and checkout (model-free, no network)
