@@ -31,7 +31,7 @@
       "tasks": 1000,
       "dependencyEntries": 1000
     },
-    "projectPageState": "2026-12-08: the native task plan above is still not published. Separately, the current Tanduna project (prj_59713681936cfeb5562040977615fdca, recreated after the 2026-09-08 read-back of prj_9fed8235f17a02a46fb64411f806a2bc) carries the 12-month roadmap story and the ten OPEN quests from tanduna/quests.json as READY maintainer tasks; the GitHub repository is not yet linked there (BLOCKERS.md)."
+    "projectPageState": "2026-12-08: the native task plan above (legacy project prj_9fed8235f17a02a46fb64411f806a2bc) stays NOT PUBLISHED. The current Tanduna project (prj_59713681936cfeb5562040977615fdca) carries the 12-month roadmap story, has the GitHub repository linked, and has a PUBLISHED task plan (publication tpub_c456877a50d6a3b14288ae598309d4f5, proposal prp_2af9d936995b2735f7702a9a2895abc3, option `yes`) with the ten OPEN quests from tanduna/quests.json in four waves (M2, M3, M4, M5; Q-010 depends on Q-009). Two later wording fixes in tanduna/quests.json are not yet on Tanduna: Q-010 reports NOT_INSTALLED through its health probe instead of the research catalog, and Q-012 lists Mamba/SSM as an architecture. The Q-010 task gets a new version anyway when its base is refreshed after Q-009 merges."
   },
   "objective": "Build Lean Model Lab v1.0 as an externally usable research platform for ambitious model-efficiency mechanisms, and produce three reproducible quality-and-cost findings, including a substantive new-mechanism investigation.",
   "counts": {

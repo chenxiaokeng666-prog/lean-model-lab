@@ -47,7 +47,7 @@
         "tests/test_cli.py",
         "tests/test_research.py"
       ],
-      "test_command": "PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_cli.py tests/test_research.py -v",
+      "test_command": "PYTHONPATH=src:tests TMPDIR=.cache/tmp python3 -m unittest tests/test_cli.py tests/test_research.py -v",
       "expected_deliverable": "Pull request updating CLI formatting for `research catalog` and `research mechanisms` with unit tests.",
       "difficulty": "easy",
       "milestone": "M2",
@@ -65,6 +65,7 @@
       "objective": "Prove automatically on every PR that a fresh clone can execute the full model-free researcher workflow (`research catalog` -> `research propose` -> `research validate` -> `research freeze` -> `research verify` -> `trace validate` -> synthetic `evaluate`) in a temporary directory in under 15 seconds.",
       "acceptance_criteria": [
         "`python3 tools/quickstart_smoke.py` runs end-to-end inside a temporary `.cache/` directory, cleans up after itself, and prints a concise JSON pass summary.",
+        "Runs from the repository root with no `PYTHONPATH` set (the script puts `src` on `sys.path` itself) and exits non-zero when the whole workflow takes 15 seconds or more; a unit test covers that time-limit failure path.",
         "Exits non-zero if any CLI step fails or produces malformed artifacts.",
         "Wired into `.github/workflows/ci.yml` and covered by a unit test verifying failure detection.",
         "Never downloads weights, accesses the network, or claims synthetic smoke outputs are measured LLM findings."
@@ -117,12 +118,14 @@
       "title": "Measure and bound workspace resource-monitor traversal overhead (`resources.py`)",
       "objective": "Address the timing confound noted in `docs/research/reproduction-review/report.md` and `CONTRIBUTING.md` by building a controlled microbenchmark for workspace disk/RSS monitoring in `src/lean_model_lab/resources.py` and implementing a safe bounded-overhead improvement that preserves all disk, memory, deadline, and symlink-escape protections.",
       "acceptance_criteria": [
-        "Includes a reproducible synthetic directory-tree microbenchmark script measuring scan overhead before and after.",
+        "Adds `tools/bench_resources.py`, a stdlib-only microbenchmark (`PYTHONPATH=src python3 tools/bench_resources.py --files 10000`) that builds a seeded synthetic directory tree under `.cache/` and prints the median and p95 scan time over at least 20 repetitions as JSON.",
+        "On the same Linux host, the median scan time after the change is at most the median before it; the pull request body attaches both benchmark outputs and the host description.",
         "Preserves exact workspace disk ceiling enforcement, symlink refusal, and allocation deadline checks with zero weakened guards.",
         "All existing process-guard, resource, and adoption tests continue to pass, plus new regression tests covering incremental/cached accounting edge cases."
       ],
       "scope_paths": [
         "src/lean_model_lab/resources.py",
+        "tools/bench_resources.py",
         "tests/test_resources.py",
         "tests/test_adopt_profile.py"
       ],
@@ -197,7 +200,7 @@
       "acceptance_criteria": [
         "Independent evaluator checks training run logs and rejects: train/validation data leakage, skipped/dropped steps, omitted evaluation wall time, mismatched token budgets between arms, and silent NaN/Inf recovery.",
         "Includes versioned defect fixtures in `tests/test_training_falsifiers.py` asserting each defect family fails with a specific `ContractError`.",
-        "Zero-test success or relaxed thresholds cannot pass validation."
+        "A run with zero optimizer steps or zero held-out evaluations is rejected, and the evaluator's pass thresholds are module constants in `training_evidence.py` that callers cannot override; unit tests prove both."
       ],
       "scope_paths": [
         "src/lean_model_lab/training_evidence.py",
@@ -217,11 +220,12 @@
     {
       "id": "Q-009",
       "title": "Define pluggable `BackendAdapter` protocol and deterministic mock/echo backend",
-      "objective": "Decouple inference execution from hardcoded `llama_adapter.py` calls by introducing a clean `BackendAdapter` interface plus a deterministic in-process mock/echo backend for contract testing and future backend onboarding (PyTorch, MLX, vLLM).",
+      "objective": "Take the first step toward decoupling inference execution from hardcoded `llama_adapter.py` calls by introducing a clean `BackendAdapter` interface plus a deterministic in-process mock/echo backend for contract testing and future backend onboarding (PyTorch, MLX, vLLM).",
       "acceptance_criteria": [
         "Defines a documented `BackendAdapter` protocol in `src/lean_model_lab/backend.py` covering startup, health probe, single-request streaming/completion, shutdown, and capability reporting.",
         "Adapts `llama_adapter.py` to satisfy the protocol with zero behavior regressions on existing tests.",
-        "Provides a clearly labeled `TEST_ONLY_MOCK` adapter that cannot emit measured-study claims, verified by unit tests."
+        "Provides a clearly labeled `TEST_ONLY_MOCK` adapter that cannot emit measured-study claims, verified by unit tests.",
+        "Rewiring callers outside `backend.py` and `llama_adapter.py` (for example the runner and session modules) to the protocol is out of scope for this quest; those files stay unchanged."
       ],
       "scope_paths": [
         "src/lean_model_lab/backend.py",
@@ -242,16 +246,17 @@
     {
       "id": "Q-010",
       "title": "Add optional local PyTorch CPU/single-GPU adapter under `BackendAdapter`",
-      "objective": "Unlock real small-model inference and training experiments beyond `llama.cpp` on modest hardware (CPU or a single local GPU) via an optional PyTorch adapter that keeps the core package 100% standard-library-only when `torch` is not installed.",
+      "objective": "Unlock real small-model inference experiments beyond `llama.cpp` on modest hardware (CPU or a single local GPU) via an optional PyTorch adapter that keeps the core package 100% standard-library-only when `torch` is not installed. Training through PyTorch is out of scope for this quest.",
       "acceptance_criteria": [
         "Implements `src/lean_model_lab/torch_adapter.py` conforming to `BackendAdapter`, cleanly reporting `NOT_INSTALLED` when `torch` is absent without breaking any core import or test.",
         "Supports deterministic seeded CPU (and optional single-GPU `cuda`/`mps` when explicitly requested) execution with full wall-time and peak-memory accounting.",
         "Zero automatic network downloads; refuses unpinned or remote model paths.",
-        "Unit tests verify clean behavior both with mocked `torch` and when `torch` is absent."
+        "Unit tests verify clean behavior both with mocked `torch` and when `torch` is absent.",
+        "Reports `NOT_INSTALLED` through the adapter's health probe and capability report, not through the research catalog; a unit test proves that installing or mocking `torch` alone leaves `research catalog --available-only` unchanged.",
+        "Starts only after Q-009 merges: the branch is based on `main` at or after the Q-009 merge commit, and the maintainer refreshes this quest's base commit to that merge before it is claimed."
       ],
       "scope_paths": [
         "src/lean_model_lab/torch_adapter.py",
-        "src/lean_model_lab/research.py",
         "tests/test_torch_adapter.py"
       ],
       "test_command": "PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_torch_adapter.py -v",
@@ -293,18 +298,19 @@
     {
       "id": "Q-012",
       "title": "Expand source-backed technique catalog & composition hazard rules for training architectures and optimizers",
-      "objective": "Advance the research catalog toward 50+ source-backed training and inference families by adding modern parameter-efficient architectures, state-space/linear-attention mechanisms, and second-order or low-memory optimizers (e.g. Muon, Sophia, GaLore, Mamba/SSM, MLA) with explicit prior-art HTTPS citations, capability requirements, and composition hazard rules.",
+      "objective": "Advance the research catalog toward 50+ source-backed training and inference families by adding modern parameter-efficient architectures, state-space architectures (e.g. Mamba/SSM) and linear-attention mechanisms, attention variants such as MLA, and second-order or low-memory optimizers (e.g. Muon, Sophia, GaLore) with explicit prior-art HTTPS citations, capability requirements, and composition hazard rules.",
       "acceptance_criteria": [
-        "Adds at least 8 new source-backed training/architecture technique entries and matching unauthenticated HTTPS source records to `src/lean_model_lab/research_catalog.py`.",
+        "Adds at least 8 new source-backed technique entries (training, architecture or inference families) and matching unauthenticated HTTPS source records to `src/lean_model_lab/research_catalog.py`.",
         "Updates `coverage.training_families` / `coverage.inference_families` accurately and keeps `exhaustive: False` and `independent_replication: False`.",
         "Adds concrete composition interaction risks without falsely claiming local backend execution support (`NOT_IMPLEMENTED` where unbuilt).",
-        "All catalog validation and projection tests in `tests/test_research.py` pass."
+        "All catalog validation and projection tests in `tests/test_research.py` pass.",
+        "Source research (reading the cited HTTPS pages) happens outside the execution sandbox; the code and tests make no network calls."
       ],
       "scope_paths": [
         "src/lean_model_lab/research_catalog.py",
         "tests/test_research.py"
       ],
-      "test_command": "PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_research.py -v",
+      "test_command": "PYTHONPATH=src:tests TMPDIR=.cache/tmp python3 -m unittest tests/test_research.py -v",
       "expected_deliverable": "Pull request expanding `research_catalog.py` with verified sources, hazard rules, and passing tests.",
       "difficulty": "medium",
       "milestone": "M5",

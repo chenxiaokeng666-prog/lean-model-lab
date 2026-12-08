@@ -17,13 +17,13 @@ Last updated: 2026-12-08. For detailed historical receipts from the September 20
   - Rest of the local-first model-training lab (single-GPU PyTorch/MLX scaling ladder, paired architecture/optimizer ablation harness, anti-gaming training evaluator falsifiers).
   - Pluggable multi-backend inference/serving adapter layer (`BackendAdapter` across `llama.cpp`, PyTorch, MLX, vLLM/SGLang) and sensor-measured energy accounting.
   - Public v1.0 external reproduction (tracked in [BLOCKERS.md](BLOCKERS.md)).
-- **Open contributor quests:** 10 of 12 in [tanduna/quests.json](tanduna/quests.json) (`status: OPEN`; Q-001 and Q-006 are `DONE`), mirrored as GitHub issues labeled `quest` and as `READY` tasks on the [Tanduna project page](https://tanduna.com/projects/lean-model-lab) (repository link there pending, see BLOCKERS.md).
+- **Open contributor quests:** 10 of 12 in [tanduna/quests.json](tanduna/quests.json) (`status: OPEN`; Q-001 and Q-006 are `DONE`), mirrored as GitHub issues labeled `quest` and as published tasks on the [Tanduna project page](https://tanduna.com/projects/lean-model-lab) (repository linked; wave plan published 2026-12-08).
 
 ## 12-Month Milestone Tracker
 
 | Milestone | Quarter | Status | Notes |
 | --- | --- | --- | --- |
-| **M1 — Contributor-Ready Open-Source Foundation** | Q1 (Months 1–3) | Done | CI + AGPL-3.0 license cleanup merged (PR #2); bold 12-month vision, roadmap, and contributor docs merged (PR #3); 12 Tanduna quests (`tanduna/quests.json`) + validator + GitHub issues `#4`–`#16` (PR #14). Tanduna project page carries the roadmap and open quests (repository link pending, [BLOCKERS.md](BLOCKERS.md)). |
+| **M1 — Contributor-Ready Open-Source Foundation** | Q1 (Months 1–3) | Done | CI + AGPL-3.0 license cleanup merged (PR #2); bold 12-month vision, roadmap, and contributor docs merged (PR #3); 12 Tanduna quests (`tanduna/quests.json`) + validator + GitHub issues `#4`–`#16` (PR #14). Tanduna project page carries the roadmap, the linked repository and the published wave-1 plan with the open quests. |
 | **M2 — Zero-Friction External Quickstart & Reproduction** | Q1 (Months 1–3) | In progress | `doctor` preflight CLI (done, PR #17), <15s fresh-clone quickstart smoke, `study diff`, bounded resource-monitor overhead, and first external reproduction. |
 | **M3 — Local-First Model-Training Lab (Small to Any-Size Ladder)** | Q2 (Months 4–6) | In progress | Deterministic stdlib reference trainer (done, PR #19), PyTorch/MLX single-GPU training adapter, paired architecture/optimizer ablations, and adversarial training falsifiers. |
 | **M4 — Universal Multi-Backend Inference & Serving Foundry** | Q3 (Months 7–9) | Planned | `BackendAdapter` protocol across `llama.cpp`, PyTorch, MLX, and vLLM/SGLang; quantization/speculation/KV-cache studies; sensor-measured energy accounting. |
