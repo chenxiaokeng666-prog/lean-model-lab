@@ -254,6 +254,55 @@
         "enhancement"
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/13"
+    },
+    {
+      "id": "Q-011",
+      "title": "Add RAPL/NVML sensor-bounded energy telemetry adapter with explicit UNAVAILABLE fallback",
+      "objective": "Enable measured-energy reporting inside a known hardware boundary for local CPU (Linux RAPL) and single-GPU (NVML) studies, while strictly refusing TDP-based estimates and emitting explicit UNAVAILABLE markers whenever hardware counters are absent or unreadable.",
+      "acceptance_criteria": [
+        "Implements `src/lean_model_lab/energy.py` with explicit boundary metadata, raw counter deltas, sensor provenance, and uncertainty notes.",
+        "Returns explicit `status: \"UNAVAILABLE\"` (never zero or TDP-derived estimates) when RAPL/NVML sensors are absent or permission-denied.",
+        "Pure stdlib core (reads `/sys/class/powercap/intel-rapl` when present; optional NVML probe cleanly gated).",
+        "Unit tests cover synthetic RAPL counter fixtures, wraparound/negative-delta rejection, and UNAVAILABLE fallback."
+      ],
+      "scope_paths": [
+        "src/lean_model_lab/energy.py",
+        "tests/test_energy.py"
+      ],
+      "test_command": "PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_energy.py -v",
+      "expected_deliverable": "Pull request adding `src/lean_model_lab/energy.py` and unit tests in `tests/test_energy.py`.",
+      "difficulty": "medium",
+      "milestone": "M4",
+      "labels": [
+        "quest",
+        "enhancement"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/15"
+    },
+    {
+      "id": "Q-012",
+      "title": "Expand source-backed technique catalog & composition hazard rules for training architectures and optimizers",
+      "objective": "Advance the research catalog toward 50+ source-backed training and inference families by adding modern parameter-efficient architectures, state-space/linear-attention mechanisms, and second-order or low-memory optimizers (e.g. Muon, Sophia, GaLore, Mamba/SSM, MLA) with explicit prior-art HTTPS citations, capability requirements, and composition hazard rules.",
+      "acceptance_criteria": [
+        "Adds at least 8 new source-backed training/architecture technique entries and matching unauthenticated HTTPS source records to `src/lean_model_lab/research_catalog.py`.",
+        "Updates `coverage.training_families` / `coverage.inference_families` accurately and keeps `exhaustive: False` and `independent_replication: False`.",
+        "Adds concrete composition interaction risks without falsely claiming local backend execution support (`NOT_IMPLEMENTED` where unbuilt).",
+        "All catalog validation and projection tests in `tests/test_research.py` pass."
+      ],
+      "scope_paths": [
+        "src/lean_model_lab/research_catalog.py",
+        "tests/test_research.py"
+      ],
+      "test_command": "PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_research.py -v",
+      "expected_deliverable": "Pull request expanding `research_catalog.py` with verified sources, hazard rules, and passing tests.",
+      "difficulty": "medium",
+      "milestone": "M5",
+      "labels": [
+        "quest",
+        "enhancement"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/16"
     }
-  ]
+  ],
+  "vision_summary": "Make a single independent researcher on a laptop or one consumer GPU capable of discovering, proving, or refuting a 10x frontier leap in LLM training or inference—and shipping an auditable discovery bundle any skeptic can reproduce in one command."
 }
