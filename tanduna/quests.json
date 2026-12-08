@@ -32,13 +32,13 @@
     },
     {
       "id": "Q-002",
-      "title": "Add `--json` and formatted table output to `research catalog` and `research mechanisms`",
-      "objective": "Make inspecting the source-backed technique catalog and registered inference mechanisms scriptable (`--json`) and easy to scan in a terminal (`--format table`), while preserving existing default output compatibility.",
+      "title": "Add `--format table` and pretty-printed JSON options to `research catalog` and `research mechanisms`",
+      "objective": "Make inspecting the source-backed technique catalog and registered inference mechanisms easy to scan in a terminal (`--format table`) while keeping the default compact JSON output backwards-compatible and adding optional `--pretty` formatted JSON.",
       "acceptance_criteria": [
-        "`research catalog --format table` renders a compact aligned table of technique id, domain, family, and local support status.",
-        "`research catalog --json` and `research mechanisms --json` emit valid deterministic JSON with no extra prose on stdout.",
+        "`research catalog --format table` and `research mechanisms --format table` render compact aligned tables of technique id, domain, family, and local support status.",
+        "Default output remains valid JSON for existing callers, and `--pretty` emits deterministic indented sorted-key JSON.",
         "All existing tests in `tests/test_research.py` and `tests/test_cli.py` continue to pass unchanged.",
-        "New unit tests verify both `--format table` and `--json` outputs, including filtered `--domain` and `--available-only` queries."
+        "New unit tests verify `--format table`, default JSON, and `--pretty` outputs, including filtered `--domain` and `--available-only` queries."
       ],
       "scope_paths": [
         "src/lean_model_lab/cli.py",
@@ -85,7 +85,7 @@
     },
     {
       "id": "Q-004",
-      "title": "Add `study diff` CLI subcommand to compare two exported study summaries side-by-side",
+      "title": "Add `study-diff` CLI subcommand to compare two exported study summaries side-by-side",
       "objective": "Let researchers compare two exported study reports (baseline vs candidate or reproduction vs original) from the command line, surfacing accuracy, token parity, latency percentiles, service throughput, full-wall efficiency, and explicit `UNAVAILABLE` telemetry deltas.",
       "acceptance_criteria": [
         "`PYTHONPATH=src python3 -m lean_model_lab study-diff --left <a.json> --right <b.json>` prints a structured comparison table and supports `--json`.",

@@ -10,8 +10,9 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 QUEST_ID_RE = re.compile(r'^Q-\d{3}$')
+GITHUB_ISSUE_RE = re.compile(r'^https://github\.com/thepianistdirector/lean-model-lab/issues/[1-9]\d*$')
 DIFFICULTIES = {'easy', 'medium', 'hard'}
-MILESTONES = {'M1', 'M2', 'M3', 'M4', 'M5'}
+MILESTONES = {'M2', 'M3', 'M4', 'M5'}
 REQUIRED_TOP_KEYS = {'schema_version', 'project', 'repo', 'tanduna_url', 'quests'}
 REQUIRED_QUEST_KEYS = {
     'id',
@@ -24,6 +25,7 @@ REQUIRED_QUEST_KEYS = {
     'difficulty',
     'milestone',
     'labels',
+    'github_issue',
 }
 
 
@@ -64,6 +66,7 @@ def validate_quests_data(data: Any) -> list[str]:
 
     seen_ids: set[str] = set()
     seen_titles: set[str] = set()
+    seen_issues: set[str] = set()
     for idx, q in enumerate(quests):
         label = str(q.get('id', f'quests[{idx}]'))
         missing = sorted(REQUIRED_QUEST_KEYS - set(q))
@@ -99,22 +102,27 @@ def validate_quests_data(data: Any) -> list[str]:
         if not isinstance(paths, list) or not paths or not all(_is_safe_rel_path(p) for p in paths):
             errors.append(f'{label}: scope_paths must be a non-empty list of safe relative paths')
 
-        if q['difficulty'] not in DIFFICULTIES:
+        difficulty = q['difficulty']
+        if not isinstance(difficulty, str) or difficulty not in DIFFICULTIES:
             errors.append(f'{label}: difficulty must be one of {sorted(DIFFICULTIES)}')
 
-        if q['milestone'] not in MILESTONES:
+        milestone = q['milestone']
+        if not isinstance(milestone, str) or milestone not in MILESTONES:
             errors.append(f'{label}: milestone must be one of {sorted(MILESTONES)}')
 
         labels = q['labels']
         if not isinstance(labels, list) or not all(_nonempty_str(lb) for lb in labels) or 'quest' not in labels:
             errors.append(f'{label}: labels must be a string list containing "quest"')
-        if q['difficulty'] == 'easy' and 'good first issue' not in labels:
+        elif difficulty == 'easy' and 'good first issue' not in labels:
             errors.append(f'{label}: easy quests must include "good first issue" label')
 
-        gh_issue = q.get('github_issue')
-        if gh_issue is not None:
-            if not _nonempty_str(gh_issue) or not str(gh_issue).startswith('https://github.com/thepianistdirector/lean-model-lab/issues/'):
-                errors.append(f'{label}: github_issue must be a valid GitHub issue URL for lean-model-lab')
+        gh_issue = q['github_issue']
+        if not isinstance(gh_issue, str) or not GITHUB_ISSUE_RE.fullmatch(gh_issue):
+            errors.append(f'{label}: github_issue must be a positive numeric GitHub issue URL for lean-model-lab')
+        elif gh_issue in seen_issues:
+            errors.append(f'{label}: duplicate github_issue URL')
+        else:
+            seen_issues.add(gh_issue)
 
     return errors
 
