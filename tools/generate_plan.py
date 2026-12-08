@@ -31,8 +31,25 @@ def render(plan: dict) -> dict[str, str]:
     task_lines += ['## Source mapping and history\n','Each row preserves original identity, frozen revision, acceptance, predecessors and history in the canonical mapping; platform IDs remain null until supported creation returns them.\n', '| Original source | Treatment | Successors |\n| --- | --- | --- |\n']
     for m in plan['sourceMappings']:
         task_lines.append(f"| {m['sourceId']} | {m['treatment']} | {', '.join(m['successorIds'])} |\n")
-    road = ['# Lean Model Lab outcome roadmap\n',intro,
-            plan['objective']+'\n\n',f"{len(tasks)} active task outcomes; {len(waves)} waves; "+str(sum(len(t['dependsOn']) for t in tasks))+' explicit prerequisite edges.\n',
+    road = ['# Lean Model Lab outcome roadmap\n',intro]
+    direction = plan.get('direction')
+    if isinstance(direction, dict):
+        road.append('## 12-Month North Star\n')
+        road.append(direction['northStar'] + '\n\n')
+        road.append(f"- **Primary users & contributors:** {direction['firstUsers']}\n")
+        road.append(f"- **Public v1.0 proof bar:** {direction['v1Proof']}\n")
+        road.append(f"- **Out of scope (current stage):** {direction['outOfScope']}\n")
+        if direction.get('ownerRefs'):
+            road.append(f"- **Owner direction references:** `{', '.join(direction['ownerRefs'])}`\n")
+        road.append('\n## Milestones\n')
+        for m in direction.get('milestones', []):
+            road.append(f"### {m['id']}: {m['title']} ({m['status']})\n")
+            road.append(f"- **Horizon:** {m['horizon']}\n")
+            road.append('- **Observable outcomes:**\n')
+            for outcome in m['observableOutcomes']:
+                road.append(f"  - {outcome}\n")
+        road.append('\n## Detailed Historical Wave Ledger\n')
+    road += [plan['objective']+'\n\n',f"{len(tasks)} active task outcomes; {len(waves)} waves; "+str(sum(len(t['dependsOn']) for t in tasks))+' explicit prerequisite edges.\n',
             'The original 27 task records, 71 edges, original Waves 0–8 and eight scientific gates are preserved verbatim in [historical roadmap](plan/lineage/821c6364/ROADMAP.md). The new narrow inference path does not mark training or analytical predecessors complete.\n',
             '## Evidence and scope\n']
     for fact in plan['facts']: road.append(f"- **{fact['kind']}**: {fact['text']}\n")

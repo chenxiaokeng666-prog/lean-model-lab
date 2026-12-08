@@ -1,21 +1,49 @@
 # Contributing to Lean Model Lab
 
-Read [README.md](README.md), [STATUS.md](STATUS.md), the relevant [task](TASKS.md), [architecture](ARCHITECTURE.md) and [experiment contract](EXPERIMENTS.md). Project artifacts are in English. Lucas Santana is the maintainer and decides scope and source integration.
+Thank you for contributing to **Lean Model Lab**! This project exists to test LLM efficiency and quality ideas rigorously—without hype, hidden costs, or benchmark gaming—on modest hardware (CPU or a single GPU).
 
-Choose one bounded task whose prerequisites are accepted. Before implementation, agree the actual base branch/commit, owned files, acceptance evidence, available commands and resource/permission limits. One primary owner handles a coherent change. Preserve other contributors' files and avoid speculative shared infrastructure.
+## Where to Start
 
-The current v1 lane has a runnable standard-library CLI, pinned CPU model/backend profiles, strict paired experiments, recovery, evidence export and registered research interventions. Start with [the research runbook](docs/RUNBOOK-V1.md). Local contract tests run with `PYTHONPATH=src python3 -m unittest discover -s tests -v`; plan checks use `python3 tools/validate_plan.py`. Fixture tests do not load the real model. Actual model experiments require the operator's finite resource allocation and admitted dependencies; existing authorization persists within its scope.
+1. Read [README.md](README.md), [ROADMAP.md](ROADMAP.md), [AGENTS.md](AGENTS.md), and [PROGRESS.md](PROGRESS.md).
+2. Review [ARCHITECTURE.md](ARCHITECTURE.md) and [EXPERIMENTS.md](EXPERIMENTS.md) if your change touches contracts, evaluators, runners, or training loops.
+3. Choose a bounded task:
+   - **Tanduna:** Pick a quest or join discussion on the [Tanduna project](https://tanduna.com/projects/lean-model-lab).
+   - **GitHub:** Pick an open issue labeled `quest` or `good first issue` (mirrored from `tanduna/quests.json`), or browse the [canonical task ledger](TASKS.md).
 
-A contribution should contain a focused change, why it addresses the task, actual checks and failures, reproduction inputs, source/license notices and honest limitations. Unit checks prove local behavior; benchmark agreement and independent scientific interpretation require their own evidence. Never weaken a metric, tolerance, holdout or privacy boundary to make a result pass.
+## Workflow & Pull Requests
 
-No speedup from dropping requests, shortening outputs, changing tokenizers, skipping quality evaluation or hiding compile/startup/evaluation time. Keep workload, quality target and hardware/runtime conditions comparable. Record failed, OOM, cancelled and inconclusive attempts. No private prompts, unauthorized model weights, arbitrary model loading code or unapproved cloud/GPU spend. Simulation, profiler output and upstream capability tables cannot be presented as measured application performance.
+- **One bounded task per branch and PR.** Keep PRs focused, auditable, and easy to review.
+- **Test first.** Add a test that fails before your change and passes after. Core code must remain Python 3.12+ standard-library-only; optional dependencies (such as PyTorch for future adapters) must stay cleanly gated so `unittest` passes without them.
+- **Run verification before opening a PR:**
+  ```sh
+  python3 tools/validate_plan.py --self-test
+  mkdir -p .cache/tmp
+  PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest discover -s tests -v
+  ```
+- **Plan & roadmap updates:** `plan/tasks.json` is the canonical task/evidence ledger. Never hand-edit `ROADMAP.md`, `TASKS.md`, or `plan/tanduna-export.json`; edit `plan/tasks.json` and run `python3 tools/generate_plan.py`, then verify with `python3 tools/validate_plan.py --self-test`. Never modify `plan/lineage/821c6364/*`.
+- **Language:** Write code, documentation, and commit messages in English.
+- **PR description:** Explain the problem, your solution, the exact commands and test results you ran, and honest limitations. Submitting a PR does not authorize automatic merge, release, or paid resource spend; Lucas Santana is the project maintainer.
 
-Use ordinary GitHub changes for code and documentation, and the [Tanduna project](https://tanduna.com/projects/lean-model-lab) for project discussion and task coordination. Submitting a contribution does not authorize automatic merge, release, deployment or real-world action. Do not post sensitive vulnerabilities, personal data or credentials publicly; contact the maintainer through an appropriate private route if needed.
+## Scientific & Evidence Invariants
 
-Contributions of original material must be compatible with [AGPL-3.0-only](LICENSE). Keep third-party licensing and attribution intact. Cite research precisely and avoid copying paper text or datasets into the repository without the applicable rights.
+- **Never weaken a contract to go green.** Do not weaken metrics, tolerances, holdouts, token-parity checks, or privacy boundaries.
+- **No gaming:** No speedup from dropping requests, shortening outputs, altering tokenizers, skipping quality evaluation, or hiding compile/startup/evaluation/retry costs.
+- **Keep negative results visible:** Record failed, OOM, cancelled, and inconclusive attempts. Test fixtures, synthetic previews, and profiler projections are never reported as measured model performance.
+- **No unauthorized spend or data:** No private prompts, unauthorized model weights, arbitrary untrusted code execution, or unapproved cloud/GPU spend.
+- **Fresh output paths:** Preserve frozen study directories; use a fresh output directory for any corrective run.
 
-Useful contributions include an independent rerun of a frozen published study with all failures retained; an accessible-workbench review using actual keyboard, zoom and narrow-screen observations; a prospective workload that tests a specific limitation of the structured grammar; and a bounded mechanism with source-backed prior-art analysis, an explicit comparator and causal ablation. Confirm the current task ledger before claiming a slot. Do not tune against an existing confirmation population or count a second analysis of one study as an independent finding.
+## High-Value Contribution Areas
 
-Include the exact CLI hash, recipe, environment, command, expected behavior and observed error when reporting a runtime problem. Preserve the original study; use a fresh directory for a corrective run. See [compatibility and troubleshooting](docs/COMPATIBILITY-AND-TROUBLESHOOTING.md) for schema and recovery boundaries.
+- **Frictionless external reproduction:** Independent reruns of frozen studies with all failures and full costs retained, plus environment/CLI usability improvements.
+- **Local-first small-model training lab:** Seeded toy/small-LM trainers, optimizer and architecture ablation harnesses, and anti-gaming training evaluator falsifiers.
+- **Pluggable backends:** Clean `BackendAdapter` abstractions and optional local adapters (PyTorch CPU/single-GPU, MLX, etc.) that keep the core stdlib-only.
+- **Measurement overhead & accessibility:** Controlled measurements of workspace resource-monitor overhead (`src/lean_model_lab/resources.py`) and accessible offline workbench improvements (`keyboard`, `200% zoom`, `375px` reflow).
 
-Another concrete contribution is to measure and reduce coordinator/resource-monitor overhead under a controlled workspace inventory while preserving disk, memory, deadline and process-ownership protections. The separate reproduction identifies whole-workspace traversal as a plausible timing confound, not a proven cause or an already validated optimization. Such a change needs its own controlled comparison and must not rewrite the frozen producer's results.
+## Reporting Runtime Problems & Security
+
+- For runtime issues, include the exact CLI hash/commit, recipe, environment, command, expected behavior, and observed error. See [docs/COMPATIBILITY-AND-TROUBLESHOOTING.md](docs/COMPATIBILITY-AND-TROUBLESHOOTING.md).
+- Do not post sensitive vulnerabilities, personal data, or credentials publicly; contact the maintainer through a private channel.
+
+## License
+
+Contributions of original material must be compatible with **AGPL-3.0-only** ([LICENSE](LICENSE)). Preserve third-party licenses and notices in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), and cite papers precisely without copying copyrighted text or datasets without rights.
