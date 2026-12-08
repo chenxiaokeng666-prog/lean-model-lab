@@ -35,10 +35,10 @@
       "title": "Add `--format table` and pretty-printed JSON options to `research catalog` and `research mechanisms`",
       "objective": "Make inspecting the source-backed technique catalog and registered inference mechanisms easy to scan in a terminal (`--format table`) while keeping the default compact JSON output backwards-compatible and adding optional `--pretty` formatted JSON.",
       "acceptance_criteria": [
-        "`research catalog --format table` and `research mechanisms --format table` render compact aligned tables of technique id, domain, family, and local support status.",
+        "`research catalog --format table` renders a compact aligned table of technique id, domain, family, and local support status (supporting `--domain` and `--available-only` filters).",
+        "`research mechanisms --format table` renders a compact summary displaying registered mechanism IDs, workload families, and context record counts separately (matching its existing output structure).",
         "Default output remains valid JSON for existing callers, and `--pretty` emits deterministic indented sorted-key JSON.",
-        "All existing tests in `tests/test_research.py` and `tests/test_cli.py` continue to pass unchanged.",
-        "New unit tests verify `--format table`, default JSON, and `--pretty` outputs, including filtered `--domain` and `--available-only` queries."
+        "All existing tests in `tests/test_research.py` and `tests/test_cli.py` continue to pass unchanged, plus new unit tests covering `--format table`, default JSON, and `--pretty` for both subcommands."
       ],
       "scope_paths": [
         "src/lean_model_lab/cli.py",
