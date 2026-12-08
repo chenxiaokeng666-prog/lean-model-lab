@@ -15,6 +15,7 @@ import sys
 import tempfile
 import time
 import unittest
+import unittest.mock
 import zipfile
 from pathlib import Path
 
@@ -165,7 +166,7 @@ class ProcessGuardTests(unittest.TestCase):
     def running(record):
         try:
             fields = Path(f"/proc/{record['pid']}/stat").read_text().rsplit(')', 1)[1].split()
-        except FileNotFoundError:
+        except (FileNotFoundError, ProcessLookupError):
             return False
         return fields[19] == record['start_ticks'] and fields[0] not in ('Z', 'X')
 
@@ -206,6 +207,13 @@ class ProcessGuardTests(unittest.TestCase):
             except BlockingIOError:
                 return False
         return True
+
+    def test_running_treats_a_pid_that_vanishes_mid_read_as_stopped(self):
+        # Reading /proc/<pid>/stat of a task being reaped can raise ESRCH
+        # (ProcessLookupError) instead of ENOENT; that process is not running.
+        record = {'pid': os.getpid(), 'start_ticks': '0'}
+        with unittest.mock.patch.object(Path, 'read_text', side_effect=ProcessLookupError):
+            self.assertFalse(self.running(record))
 
     def test_normal_exit_and_shared_standard_streams(self):
         process = self.launch_guard([sys.executable, '-I', '-c',
